@@ -20,6 +20,40 @@ HSL is the working space for harmony generation because harmony is fundamentally
 - **Display P3**: wider gamut available on Apple devices since iPhone 7. ~25% more colors, especially in reds and greens
 - The color-tool works in sRGB. For P3, use Xcode asset catalogs with `display-p3` color space
 
+### OKLCH (Oklab Lightness-Chroma-Hue)
+
+The perceptually uniform cylindrical color space used by the brand-color-tool. Addresses the fundamental limitations of HSL:
+
+- **L (Lightness)**: 0–1, perceptually uniform. Unlike HSL lightness, equal L differences look equally different to humans. HSL 50% yellow and HSL 50% blue look nothing alike in brightness — OKLCH fixes this.
+- **C (Chroma)**: 0–~0.4, perceptual colorfulness. Unlike HSL saturation, chroma is absolute — comparing chroma across hues is meaningful.
+- **H (Hue)**: 0–360°, perceptually uniform hue circle. Hue steps look evenly spaced (unlike HSL where green occupies a disproportionate arc).
+
+**Why OKLCH for brand palettes:** When generating shade ramps (50→950), OKLCH ensures each step looks perceptually even. HSL-based ramps produce visually uneven jumps — the same ΔL in HSL can look dramatic for yellows but subtle for blues. OKLCH ramps look consistent regardless of hue.
+
+**Key OKLCH hue angles:**
+| Hue | Color |
+|-----|-------|
+| 0-30 | Pink → Red |
+| 30-90 | Orange → Yellow |
+| 90-150 | Yellow-Green → Green |
+| 150-210 | Teal → Cyan |
+| 210-270 | Blue → Indigo |
+| 270-330 | Violet → Magenta |
+| 330-360 | Magenta → Pink |
+
+**Gamut considerations:** Not all OKLCH coordinates map to displayable sRGB colors. High chroma + extreme lightness often falls outside sRGB gamut. The culori library clamps to nearest in-gamut color during conversion. Display P3 has a wider gamut and can represent more OKLCH coordinates.
+
+### Leonardo Contrast Colors
+
+Adobe's library for generating color scales that hit specific WCAG contrast ratio targets. Instead of picking colors and checking if they pass, you specify the target contrast ratios and Leonardo finds the colors.
+
+**How it works:**
+1. Define color key(s) — the seed colors that define the scale's character
+2. Define contrast ratio targets — e.g., `{ "500": 4.5, "700": 7.0 }`
+3. Leonardo interpolates through the color keys in the specified colorspace, finding exact colors that hit each contrast target against the background
+
+This inverts the traditional accessibility workflow: instead of "pick color → check contrast → adjust → recheck," it's "specify contrast → get color." Every shade is guaranteed to meet its accessibility target by construction.
+
 ## Color Harmony Geometry
 
 All harmony schemes are geometric relationships on the HSL color wheel:

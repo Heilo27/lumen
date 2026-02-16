@@ -152,6 +152,52 @@ This is the AI eyedropper: extract precise hex values from any screenshot, then 
 
 Note: Apple prioritizes vibrancy over strict WCAG compliance in their system colors. When building accessible apps, you may need darker variants of these colors for text use.
 
+## Brand Palette Commands
+
+A companion tool for contrast-ratio-targeted palette generation using Leonardo and OKLCH perceptual color science. Uses npm dependencies (unlike the zero-dep color-tool.ts).
+
+**Location:** `.claude/skills/color-theory/brand-color-tool.ts`
+
+```bash
+bun .claude/skills/color-theory/brand-color-tool.ts <command> [args]
+```
+
+### Commands
+
+| Command | Purpose | Example |
+|---------|---------|---------|
+| `brand-palette <hex> [--mode]` | 11-shade scale (50-950) with contrast-ratio targets | `brand-palette "#007AFF" --mode mono` |
+| `semantic-colors <hex>` | Success/warning/error/info families tuned to brand | `semantic-colors "#007AFF"` |
+| `neutral-scale <hex>` | 11-step neutral ramp tinted toward brand hue | `neutral-scale "#007AFF"` |
+| `dark-adapt <json>` | Light→dark mode adaptation (OKLCH lightness inversion) | `dark-adapt /tmp/palette.json` |
+| `export <json> --format` | Design token output (swift, json, css) | `export /tmp/palette.json --format swift` |
+
+### Palette Modes
+
+- **mono** (default): Single seed color, 11 shades via contrast interpolation
+- **analogous**: Seed ± 30° hue, richer gradient across the scale
+- **complementary**: Seed + 180° complement blended in for tension
+
+### Shade Scale Contrast Targets
+
+| Shade | Target CR | Use |
+|-------|----------|-----|
+| 50-200 | 1.1-1.4:1 | Backgrounds, decorative |
+| 300-400 | 2.0-3.0:1 | Borders, large text AA |
+| 500 | 4.5:1 | Normal text AA |
+| 600-700 | 5.5-7.0:1 | Strong text, AAA |
+| 800-950 | 10-16:1 | High contrast |
+
+### Workflow: Brand Color → Full System
+
+1. `brand-palette` — generate the primary 11-shade scale
+2. `semantic-colors` — generate success/warning/error/info families
+3. `neutral-scale` — generate brand-tinted neutral ramp
+4. `dark-adapt` — generate dark mode variants for all palettes
+5. `export` — output as Swift tokens, JSON, or CSS custom properties
+
+All output as JSON to stdout. Chain commands by saving intermediate JSON to files.
+
 ## Theoretical Foundation
 
 Consult `references/color-science.md` for the color math behind the tool — color spaces, harmony geometry, WCAG luminance calculation, and color vision deficiency simulation.

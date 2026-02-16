@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, initial-scale=1.0">
+<title>Brand Sheet</title>
+<style>
+  /* === CSS Custom Properties — injected per run === */
+  :root {
+    /* Brand shades (50-950) */
+    --brand-50: #f5f5f5;
+    --brand-100: #ebebeb;
+    --brand-200: #d6d6d6;
+    --brand-300: #b3b3b3;
+    --brand-400: #8f8f8f;
+    --brand-500: #6b6b6b;
+    --brand-600: #5c5c5c;
+    --brand-700: #4d4d4d;
+    --brand-800: #3d3d3d;
+    --brand-900: #2e2e2e;
+    --brand-950: #1f1f1f;
+
+    /* Semantic colors */
+    --success-subtle: #e8f5e9;
+    --success-light: #a5d6a7;
+    --success-base: #388e3c;
+    --success-strong: #1b5e20;
+    --success-contrast: #0a3311;
+
+    --warning-subtle: #fff8e1;
+    --warning-light: #ffe082;
+    --warning-base: #f9a825;
+    --warning-strong: #e65100;
+    --warning-contrast: #4e2600;
+
+    --error-subtle: #fce4ec;
+    --error-light: #ef9a9a;
+    --error-base: #d32f2f;
+    --error-strong: #b71c1c;
+    --error-contrast: #4a0000;
+
+    --info-subtle: #e3f2fd;
+    --info-light: #90caf9;
+    --info-base: #1976d2;
+    --info-strong: #0d47a1;
+    --info-contrast: #002171;
+
+    /* Neutral shades */
+    --neutral-50: #f5f5f5;
+    --neutral-100: #eeeeee;
+    --neutral-200: #d6d6d6;
+    --neutral-300: #b3b3b3;
+    --neutral-400: #909090;
+    --neutral-500: #6e6e6e;
+    --neutral-600: #5e5e5e;
+    --neutral-700: #4e4e4e;
+    --neutral-800: #3e3e3e;
+    --neutral-900: #2e2e2e;
+    --neutral-950: #1e1e1e;
+
+    /* Dark mode brand shades */
+    --dark-brand-50: #1a1a1a;
+    --dark-brand-100: #1f1f1f;
+    --dark-brand-200: #2a2a2a;
+    --dark-brand-300: #3d3d3d;
+    --dark-brand-400: #5a5a5a;
+    --dark-brand-500: #7a7a7a;
+    --dark-brand-600: #8a8a8a;
+    --dark-brand-700: #9a9a9a;
+    --dark-brand-800: #b5b5b5;
+    --dark-brand-900: #cfcfcf;
+    --dark-brand-950: #e8e8e8;
+
+    /* Brand name */
+    --brand-name: "Brand";
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    background: #ffffff;
+    color: #1c1c1e;
+    width: 1200px;
+    padding: 48px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: #6e6e73;
+    margin-bottom: 48px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1c1c1e;
+  }
+
+  .section {
+    margin-bottom: 48px;
+  }
+
+  /* === Color Swatches === */
+  .swatch-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .swatch {
+    flex: 1;
+    height: 72px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 6px 4px;
+    font-size: 10px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .swatch .shade-label {
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .swatch .hex-label {
+    font-size: 9px;
+    opacity: 0.8;
+  }
+
+  .swatch.light-text { color: #ffffff; }
+  .swatch.dark-text { color: #1c1c1e; }
+
+  /* Brand shades */
+  .brand-50 { background: var(--brand-50); }
+  .brand-100 { background: var(--brand-100); }
+  .brand-200 { background: var(--brand-200); }
+  .brand-300 { background: var(--brand-300); }
+  .brand-400 { background: var(--brand-400); }
+  .brand-500 { background: var(--brand-500); }
+  .brand-600 { background: var(--brand-600); }
+  .brand-700 { background: var(--brand-700); }
+  .brand-800 { background: var(--brand-800); }
+  .brand-900 { background: var(--brand-900); }
+  .brand-950 { background: var(--brand-950); }
+
+  /* Neutral shades */
+  .neutral-50 { background: var(--neutral-50); }
+  .neutral-100 { background: var(--neutral-100); }
+  .neutral-200 { background: var(--neutral-200); }
+  .neutral-300 { background: var(--neutral-300); }
+  .neutral-400 { background: var(--neutral-400); }
+  .neutral-500 { background: var(--neutral-500); }
+  .neutral-600 { background: var(--neutral-600); }
+  .neutral-700 { background: var(--neutral-700); }
+  .neutral-800 { background: var(--neutral-800); }
+  .neutral-900 { background: var(--neutral-900); }
+  .neutral-950 { background: var(--neutral-950); }
+
+  /* === Semantic Colors === */
+  .semantic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .semantic-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .semantic-group h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    color: #6e6e73;
+  }
+
+  .semantic-swatch {
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* === Light/Dark Comparison === */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .comparison-panel {
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 200px;
+  }
+
+  .comparison-panel.light {
+    background: #ffffff;
+    border: 1px solid #e5e5ea;
+  }
+
+  .comparison-panel.dark {
+    background: #1c1c1e;
+    color: #ffffff;
+  }
+
+  .comparison-panel h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .comparison-swatch-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .comparison-swatch {
+    flex: 1;
+    height: 32px;
+    border-radius: 4px;
+  }
+
+  /* Dark mode brand shades */
+  .dark-brand-50 { background: var(--dark-brand-50); }
+  .dark-brand-100 { background: var(--dark-brand-100); }
+  .dark-brand-200 { background: var(--dark-brand-200); }
+  .dark-brand-300 { background: var(--dark-brand-300); }
+  .dark-brand-400 { background: var(--dark-brand-400); }
+  .dark-brand-500 { background: var(--dark-brand-500); }
+  .dark-brand-600 { background: var(--dark-brand-600); }
+  .dark-brand-700 { background: var(--dark-brand-700); }
+  .dark-brand-800 { background: var(--dark-brand-800); }
+  .dark-brand-900 { background: var(--dark-brand-900); }
+  .dark-brand-950 { background: var(--dark-brand-950); }
+
+  /* === Type Scale === */
+  .type-sample {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .type-label {
+    width: 140px;
+    font-size: 12px;
+    color: #6e6e73;
+    flex-shrink: 0;
+  }
+
+  .type-preview {
+    color: var(--brand-700);
+  }
+</style>
+</head>
+<body>
+
+<h1>Brand Color System</h1>
+<p class="subtitle">Generated by Lumen — JAMDOG Design Specialist</p>
+
+<!-- Brand Colors -->
+<div class="section">
+  <h2>Brand Palette</h2>
+  <div class="swatch-row">
+    <div class="swatch brand-50 dark-text"><span class="shade-label">50</span></div>
+    <div class="swatch brand-100 dark-text"><span class="shade-label">100</span></div>
+    <div class="swatch brand-200 dark-text"><span class="shade-label">200</span></div>
+    <div class="swatch brand-300 dark-text"><span class="shade-label">300</span></div>
+    <div class="swatch brand-400 light-text"><span class="shade-label">400</span></div>
+    <div class="swatch brand-500 light-text"><span class="shade-label">500</span></div>
+    <div class="swatch brand-600 light-text"><span class="shade-label">600</span></div>
+    <div class="swatch brand-700 light-text"><span class="shade-label">700</span></div>
+    <div class="swatch brand-800 light-text"><span class="shade-label">800</span></div>
+    <div class="swatch brand-900 light-text"><span class="shade-label">900</span></div>
+    <div class="swatch brand-950 light-text"><span class="shade-label">950</span></div>
+  </div>
+</div>
+
+<!-- Semantic Colors -->
+<div class="section">
+  <h2>Semantic Colors</h2>
+  <div class="semantic-grid">
+    <div class="semantic-group">
+      <h3>Success</h3>
+      <div class="semantic-swatch dark-text" style="background: var(--success-subtle)"><span>Subtle</span></div>
+      <div class="semantic-swatch dark-text" style="background: var(--success-light)"><span>Light</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--success-base)"><span>Base</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--success-strong)"><span>Strong</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--success-contrast)"><span>Contrast</span></div>
+    </div>
+    <div class="semantic-group">
+      <h3>Warning</h3>
+      <div class="semantic-swatch dark-text" style="background: var(--warning-subtle)"><span>Subtle</span></div>
+      <div class="semantic-swatch dark-text" style="background: var(--warning-light)"><span>Light</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--warning-base)"><span>Base</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--warning-strong)"><span>Strong</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--warning-contrast)"><span>Contrast</span></div>
+    </div>
+    <div class="semantic-group">
+      <h3>Error</h3>
+      <div class="semantic-swatch dark-text" style="background: var(--error-subtle)"><span>Subtle</span></div>
+      <div class="semantic-swatch dark-text" style="background: var(--error-light)"><span>Light</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--error-base)"><span>Base</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--error-strong)"><span>Strong</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--error-contrast)"><span>Contrast</span></div>
+    </div>
+    <div class="semantic-group">
+      <h3>Info</h3>
+      <div class="semantic-swatch dark-text" style="background: var(--info-subtle)"><span>Subtle</span></div>
+      <div class="semantic-swatch dark-text" style="background: var(--info-light)"><span>Light</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--info-base)"><span>Base</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--info-strong)"><span>Strong</span></div>
+      <div class="semantic-swatch light-text" style="background: var(--info-contrast)"><span>Contrast</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Neutral Scale -->
+<div class="section">
+  <h2>Neutrals</h2>
+  <div class="swatch-row">
+    <div class="swatch neutral-50 dark-text"><span class="shade-label">50</span></div>
+    <div class="swatch neutral-100 dark-text"><span class="shade-label">100</span></div>
+    <div class="swatch neutral-200 dark-text"><span class="shade-label">200</span></div>
+    <div class="swatch neutral-300 dark-text"><span class="shade-label">300</span></div>
+    <div class="swatch neutral-400 light-text"><span class="shade-label">400</span></div>
+    <div class="swatch neutral-500 light-text"><span class="shade-label">500</span></div>
+    <div class="swatch neutral-600 light-text"><span class="shade-label">600</span></div>
+    <div class="swatch neutral-700 light-text"><span class="shade-label">700</span></div>
+    <div class="swatch neutral-800 light-text"><span class="shade-label">800</span></div>
+    <div class="swatch neutral-900 light-text"><span class="shade-label">900</span></div>
+    <div class="swatch neutral-950 light-text"><span class="shade-label">950</span></div>
+  </div>
+</div>
+
+<!-- Light/Dark Comparison -->
+<div class="section">
+  <h2>Light / Dark Mode</h2>
+  <div class="comparison">
+    <div class="comparison-panel light">
+      <h3>Light Mode</h3>
+      <div class="comparison-swatch-row">
+        <div class="comparison-swatch brand-50"></div>
+        <div class="comparison-swatch brand-100"></div>
+        <div class="comparison-swatch brand-200"></div>
+        <div class="comparison-swatch brand-300"></div>
+        <div class="comparison-swatch brand-400"></div>
+        <div class="comparison-swatch brand-500"></div>
+        <div class="comparison-swatch brand-600"></div>
+        <div class="comparison-swatch brand-700"></div>
+        <div class="comparison-swatch brand-800"></div>
+        <div class="comparison-swatch brand-900"></div>
+        <div class="comparison-swatch brand-950"></div>
+      </div>
+      <p style="margin-top: 16px; color: var(--brand-700); font-size: 15px;">
+        The quick brown fox jumps over the lazy dog. Text on light background using brand 700.
+      </p>
+      <p style="margin-top: 8px; color: var(--neutral-600); font-size: 13px;">
+        Secondary text using neutral 600 for supporting content.
+      </p>
+    </div>
+    <div class="comparison-panel dark">
+      <h3>Dark Mode</h3>
+      <div class="comparison-swatch-row">
+        <div class="comparison-swatch dark-brand-50"></div>
+        <div class="comparison-swatch dark-brand-100"></div>
+        <div class="comparison-swatch dark-brand-200"></div>
+        <div class="comparison-swatch dark-brand-300"></div>
+        <div class="comparison-swatch dark-brand-400"></div>
+        <div class="comparison-swatch dark-brand-500"></div>
+        <div class="comparison-swatch dark-brand-600"></div>
+        <div class="comparison-swatch dark-brand-700"></div>
+        <div class="comparison-swatch dark-brand-800"></div>
+        <div class="comparison-swatch dark-brand-900"></div>
+        <div class="comparison-swatch dark-brand-950"></div>
+      </div>
+      <p style="margin-top: 16px; color: var(--dark-brand-300); font-size: 15px;">
+        The quick brown fox jumps over the lazy dog. Text on dark background using dark brand 300.
+      </p>
+      <p style="margin-top: 8px; color: #98989d; font-size: 13px;">
+        Secondary text using system secondary label color.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Type Scale -->
+<div class="section">
+  <h2>Type Scale</h2>
+  <div class="type-sample">
+    <span class="type-label">Large Title — 34pt</span>
+    <span class="type-preview" style="font-size: 34px; font-weight: 700;">The quick brown fox</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Title 1 — 28pt</span>
+    <span class="type-preview" style="font-size: 28px; font-weight: 700;">The quick brown fox</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Title 2 — 22pt</span>
+    <span class="type-preview" style="font-size: 22px; font-weight: 600;">The quick brown fox</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Title 3 — 20pt</span>
+    <span class="type-preview" style="font-size: 20px; font-weight: 600;">The quick brown fox</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Headline — 17pt</span>
+    <span class="type-preview" style="font-size: 17px; font-weight: 600;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Body — 17pt</span>
+    <span class="type-preview" style="font-size: 17px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Callout — 16pt</span>
+    <span class="type-preview" style="font-size: 16px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Subheadline — 15pt</span>
+    <span class="type-preview" style="font-size: 15px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Footnote — 13pt</span>
+    <span class="type-preview" style="font-size: 13px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Caption 1 — 12pt</span>
+    <span class="type-preview" style="font-size: 12px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+  <div class="type-sample">
+    <span class="type-label">Caption 2 — 11pt</span>
+    <span class="type-preview" style="font-size: 11px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "lumen-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.x",
+    "@adobe/leonardo-contrast-colors": "^1.x",
+    "culori": "^4.x"
+  }
+}

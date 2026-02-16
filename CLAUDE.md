@@ -71,7 +71,19 @@ My specialized skills live in `.claude/skills/`:
 
 - **design-forge** — Closed-loop agentic design: brief -> generate -> build -> capture -> evaluate -> iterate
 - **design-review** — Structured rubric-based design evaluation
-- **color-theory** — Color palette generation, accessibility checking, dark mode variants
+- **color-theory** — Color palette generation, accessibility checking, dark mode variants, brand palette generation (Leonardo + OKLCH)
+- **brand-kit** — Complete brand color system from seed color: palette, semantics, neutrals, dark mode, Swift tokens, visual brand sheet
+- **design-system** — Generate installable design system from brand kit: Swift tokens, .xcassets color sets, token gallery, integration guide
+
+### Render Pipeline
+
+HTML → PNG screenshot rendering via Playwright WebKit. Used for brand sheets, token galleries, mockups, and any visual output.
+
+```bash
+bun scripts/render-engine.ts --input /tmp/mockup.html --output /tmp/mockup.png [--width 390] [--height 844] [--scale 2]
+```
+
+Default viewport: 390×844 @2x (iPhone 16 Pro). Timeout: 10s per render. Supports stdin HTML input (omit `--input`).
 
 ### Apple Documentation
 

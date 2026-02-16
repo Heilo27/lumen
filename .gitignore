@@ -5,6 +5,10 @@
 .claude/projects/
 .claude/settings.local.json
 
+# Dependencies
+node_modules/
+bun.lockb
+
 # Temporary files
 /tmp/
 *.png.tmp
