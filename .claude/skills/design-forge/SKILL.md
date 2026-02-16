@@ -529,6 +529,45 @@ This makes it concrete — Joel sees exactly which brief requirements were met a
 - **Notes:** <any pre-existing bugs discovered, design system issues, etc.>
 ```
 
+#### 9g: Archive
+
+Persist the forge results beyond `/tmp/` so they survive across sessions:
+
+```bash
+ARCHIVE=~/Development/design-specialist/docs/designs/<screen-name>
+mkdir -p "$ARCHIVE"
+cp /tmp/forge-r<N>.png "$ARCHIVE/light.png"
+cp /tmp/forge-r<N>-dark.png "$ARCHIVE/dark.png"
+```
+
+Write `$ARCHIVE/forge-result.md`:
+
+```markdown
+---
+date: <YYYY-MM-DD>
+project: <project>
+screen: <screen-name>
+rounds: <N>
+verdict: PASS | FAIL
+---
+
+## Evaluation
+
+| Dimension | Rating | Notes |
+|-----------|--------|-------|
+| ... | ... | ... |
+
+## Brief Compliance
+
+- [x] Requirement 1
+- [ ] Requirement 2 (noted issue)
+
+## Deliverable
+
+- **File:** <path to generated view>
+- **Screenshots:** light.png, dark.png
+```
+
 ### Step 10: Cleanup
 
 After presenting the gallery:
@@ -541,7 +580,7 @@ After presenting the gallery:
    ```bash
    xcrun simctl shutdown "$SIM"
    ```
-6. **Screenshots persist** at `/tmp/forge-r*.png` for the session — no need to archive them
+6. **Screenshots archived** at `docs/designs/<screen-name>/` — `/tmp/` copies can be cleaned up
 
 ---
 
@@ -599,3 +638,75 @@ navigation: pushed
 - **Don't put integration buttons in toolbars.** iOS 26 sidebarAdaptable may hide or relocate toolbar items. Use inline buttons in ScrollView content with an `accessibilityIdentifier`.
 - **Don't make variants cosmetically different.** Variants that only change spacing or font weight waste build cycles. Each variant must differ in layout structure, hierarchy, or interaction model.
 - **Don't iterate on variants.** Variants are single-pass. Save iteration for the chosen direction.
+
+---
+
+## Batch Mode
+
+When forging multiple screens for the same project in one session, use batch mode to avoid redundant setup. This is common when building out a feature flow (e.g., "lobby → game → results" screens).
+
+### B1: Setup Once
+
+```bash
+# Boot simulator
+BEST_SIM=~/Development/design-specialist/scripts/best-sim
+SIM=$($BEST_SIM)
+xcrun simctl boot "$SIM" 2>/dev/null
+open -a Simulator
+
+# Set DerivedData path for session
+DD=/tmp/forge-dd
+
+# Read project config + tokens (once)
+# Read .claude/verification.md, design system tokens, component library
+```
+
+Do NOT re-read tokens between screens — they don't change within a session.
+
+### B2: Per-Screen Loop
+
+For each screen in the batch:
+
+1. **Brief** (Step 1) — each screen gets its own brief
+2. **Generate** (Step 3) — use already-resolved tokens
+3. **Integrate** (Step 4) — reuse the same integration point, swap the view
+4. **Build** (Step 5) — reuse `$DD`, same workspace/scheme
+5. **Capture** (Step 6) — unique output paths: `/tmp/forge-{screen}-r<N>.png`
+6. **Evaluate** (Step 7) — full evaluation per screen
+7. **Iterate** (Step 8) — up to 3 rounds per screen
+8. **Present** (Step 9 including 9g Archive) — per-screen gallery
+9. **Clean integration** — revert the current screen's integration before starting the next
+
+Each screen runs the full forge loop independently. The only shared state is the simulator, DerivedData path, and resolved tokens.
+
+### B3: Gallery
+
+After all screens are forged, produce a combined results summary:
+
+```
+## Batch Forge: <project> — <feature>
+
+| Screen | Rounds | Verdict | Key Issues |
+|--------|--------|---------|------------|
+| lobby  | 2      | PASS    | —          |
+| game   | 3      | PASS    | Minor: scroll affordance |
+| results| 1      | PASS    | —          |
+```
+
+Then link to per-screen details in `docs/designs/<screen-name>/forge-result.md`.
+
+### B4: Teardown Once
+
+```bash
+# Revert all integration code
+# Verify clean build
+# Shut down simulator
+xcrun simctl shutdown "$SIM"
+```
+
+### Batch Anti-Patterns
+
+- **Don't share iteration state between screens.** Each screen starts its iteration counter at 1.
+- **Don't skip per-screen cleanup.** Revert the integration point after each screen before starting the next.
+- **Don't mix projects in a batch.** All screens must share the same project, workspace, and design system.
+- **Don't carry forward evaluation findings.** A "Minor" in screen A is not relevant to screen B's evaluation.

@@ -30,6 +30,7 @@ Build a complete brand color system from seed color(s) and personality. Produces
 - **Personality adjectives:** 2-4 words describing the brand feel (e.g., "playful, warm, energetic")
 - **Target project prefix:** JAMDOG naming prefix (e.g., "BS" for BeatSmart, "HTW" for Hide the Word)
 - **Palette mode:** `mono`, `analogous`, or `complementary` (default: choose based on personality)
+- **Primary appearance:** `light` or `dark` (default: `light`) — determines semantic token mapping direction
 
 ## Protocol
 
@@ -48,6 +49,18 @@ Choose mode based on personality:
 - **Energetic, bold, contrasting** → `complementary`
 
 Review the output. Shade 500 should feel like "the brand color." If it drifts too far from the seed, try a different mode.
+
+### Step 1b: Generate Secondary Palette (Optional)
+
+If the brand needs a secondary/accent ramp (e.g., complementary color for CTAs, highlights, or player identification):
+
+```bash
+bun .claude/skills/color-theory/brand-color-tool.ts secondary-palette "<seed-hex>" > /tmp/brand-kit/secondary.json
+# Or with an explicit secondary color:
+bun .claude/skills/color-theory/brand-color-tool.ts secondary-palette "<seed-hex>" --secondary "<secondary-hex>" > /tmp/brand-kit/secondary.json
+```
+
+If no secondary hex is specified, the tool auto-computes a complementary hue (primary + 180°) at 80% chroma. Review shade 500 — it should feel like a natural accent partner to the primary.
 
 ### Step 2: Generate Semantic Colors
 
@@ -71,6 +84,7 @@ The neutral ramp should have a subtle tint toward the brand hue. If it looks too
 
 ```bash
 bun .claude/skills/color-theory/brand-color-tool.ts dark-adapt /tmp/brand-kit/primary.json > /tmp/brand-kit/dark-primary.json
+bun .claude/skills/color-theory/brand-color-tool.ts dark-adapt /tmp/brand-kit/secondary.json > /tmp/brand-kit/dark-secondary.json  # if secondary exists
 bun .claude/skills/color-theory/brand-color-tool.ts dark-adapt /tmp/brand-kit/semantic.json > /tmp/brand-kit/dark-semantic.json
 bun .claude/skills/color-theory/brand-color-tool.ts dark-adapt /tmp/brand-kit/neutral.json > /tmp/brand-kit/dark-neutral.json
 ```
@@ -106,6 +120,36 @@ Map to Apple text styles with weight guidance based on personality:
 
 Recommend a system font or suggest font families that match the personality.
 
+### Step 6b: Semantic Token Mapping
+
+Resolve abstract design roles to specific palette shades based on primary appearance. This creates the bridge between palette values and actual UI usage.
+
+**Dark-primary mapping** (`--primary-appearance dark`):
+
+| Token | Resolves To | Verify Against |
+|-------|------------|----------------|
+| `accent` | brand300 (light palette) | ≥ 4.5:1 on neutral900 |
+| `accentSubtle` | brand200 (light palette) | ≥ 3:1 on neutral900 |
+| `primaryText` | neutral100 (dark palette) | ≥ 7:1 on neutral900 |
+| `secondaryText` | neutral400 (dark palette) | ≥ 4.5:1 on neutral900 |
+| `surface` | neutral900 (dark palette) | — (base surface) |
+| `surfaceElevated` | neutral800 (dark palette) | ≥ 1.15:1 on neutral900 |
+| `onAccent` | neutral950 (dark palette) | ≥ 4.5:1 on brand300 |
+
+**Light-primary mapping** (`--primary-appearance light`, default):
+
+| Token | Resolves To | Verify Against |
+|-------|------------|----------------|
+| `accent` | brand500 (light palette) | ≥ 4.5:1 on neutral50 |
+| `accentSubtle` | brand300 (light palette) | ≥ 3:1 on neutral50 |
+| `primaryText` | neutral900 (light palette) | ≥ 7:1 on neutral50 |
+| `secondaryText` | neutral600 (light palette) | ≥ 4.5:1 on neutral50 |
+| `surface` | neutral50 (light palette) | — (base surface) |
+| `surfaceElevated` | white (#FFFFFF) | ≥ 1.15:1 on neutral50 |
+| `onAccent` | white (#FFFFFF) | ≥ 4.5:1 on brand500 |
+
+Verify each mapping's contrast ratio using `brand-color-tool.ts`. If any fail, adjust the shade one step lighter/darker until it passes.
+
 ### Step 7: Generate Swift Token File
 
 Generate a Swift source file following JAMDOG naming conventions:
@@ -127,6 +171,10 @@ enum {PREFIX}Palette {
     // Neutral
     static let neutral50 = Color(/* ... */)
     // ... through neutral950
+
+    // Secondary (if generated)
+    static let secondary50 = Color(/* ... */)
+    // ... through secondary950
 }
 
 // MARK: - {PREFIX}Palette+Dark
@@ -135,6 +183,20 @@ extension {PREFIX}Palette {
     enum Dark {
         static let brand50 = Color(/* ... */)
         // ... dark mode variants
+    }
+}
+
+// MARK: - {PREFIX}Palette+Semantic
+
+extension {PREFIX}Palette {
+    enum Semantic {
+        static let accent = Color(/* resolved shade */)
+        static let accentSubtle = Color(/* resolved shade */)
+        static let primaryText = Color(/* resolved shade */)
+        static let secondaryText = Color(/* resolved shade */)
+        static let surface = Color(/* resolved shade */)
+        static let surfaceElevated = Color(/* resolved shade */)
+        static let onAccent = Color(/* resolved shade */)
     }
 }
 ```
@@ -155,6 +217,8 @@ The brand sheet should show:
 - Neutral ramp
 - Light vs dark mode comparison
 - Type scale samples
+- Secondary color ramp (if generated)
+- Primary appearance indicator
 
 ### Step 9: Present to Joel
 
@@ -164,11 +228,33 @@ Read the brand sheet PNG and present it. Include:
 - Recommended next steps (design system generation, token integration)
 - Any concerns or alternatives worth exploring
 
+### Step 9b: Generate Player Colors (Games Only)
+
+For multiplayer game projects (BeatSmart, etc.), generate perceptually equidistant player colors:
+
+```bash
+bun .claude/skills/color-theory/brand-color-tool.ts player-colors 8 --background "<dark-surface-hex>" --avoid-hue <brand-hue>
+```
+
+Add to the Swift token file:
+
+```swift
+extension {PREFIX}Palette {
+    static let playerColors: [Color] = [
+        Color(/* player 0 */),
+        // ...
+    ]
+}
+```
+
+Verify all player colors pass WCAG AA on the game's primary background.
+
 ## Output
 
 All artifacts saved to `/tmp/brand-kit/`:
 - `primary.json`, `semantic.json`, `neutral.json` — palette data
 - `dark-primary.json`, `dark-semantic.json`, `dark-neutral.json` — dark mode data
+- `secondary.json`, `dark-secondary.json` — secondary palette data (if generated)
 - `{PREFIX}Palette.swift` — Swift token file
 - `brand-sheet.html` — visual brand sheet source
 - `brand-sheet.png` — visual brand sheet render
@@ -182,3 +268,6 @@ All artifacts saved to `/tmp/brand-kit/`:
 - [ ] Brand sheet renders cleanly at 1200×1600
 - [ ] Swift tokens follow JAMDOG naming conventions
 - [ ] The palette "feels" like the personality adjectives
+- [ ] Secondary ramp (if generated) has clean hue separation from primary
+- [ ] Semantic token mappings pass stated contrast thresholds
+- [ ] Player colors (if generated) are perceptually equidistant and WCAG AA compliant

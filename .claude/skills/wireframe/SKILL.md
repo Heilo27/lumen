@@ -175,18 +175,63 @@ docs/wireframes/
 
 ## Feeding into Design Forge
 
-A wireframe converts directly into a Design Forge brief:
+Wireframe annotations map directly to forge brief fields. Use the conversion rules below when manually creating briefs, or use the automated script for batch conversion.
 
-| Wireframe Element | Brief Section |
-|-------------------|---------------|
-| Screen purpose | Frontmatter `purpose:` |
-| ASCII layout | `## Layout` section |
-| Token annotations | `## Design Tokens` section |
-| Navigation context | Frontmatter `navigation:` |
-| Accessibility notes | `## Accessibility` section |
-| States (loading/empty/error) | `## Constraints` section |
+### Conversion Rules
 
-When Joel approves a wireframe direction, generate the brief and hand off to Design Forge.
+| Wireframe Element | Brief Field | Rule |
+|-------------------|------------|------|
+| Screen heading (`## N. Screen Name`) | Frontmatter `screen:` | Kebab-case the screen name |
+| First paragraph after heading | Frontmatter `purpose:` | Use as-is |
+| `**Navigation:**` annotation | Frontmatter `navigation:` | Map: "Pushed from X" → `pushed`, "Sheet" → `sheet`, "Tab root" → `tab` |
+| ASCII code block | `## Layout` section | Copy verbatim as the layout reference |
+| Component/token table | `## Design Tokens` section | Extract token names from the "Token" column |
+| `**Accessibility:**` list | `## Accessibility` section | Copy bullet points as requirements |
+| `**States:**` list | `## Constraints` section | Map each state (loading, empty, error) to a constraint |
+| `**Scroll:**` annotation | `## Constraints` section | Add scroll direction as constraint |
+| Variant choice (if applicable) | Brief preamble | Note which variant was selected and why |
+
+### Brief Template (from wireframe data)
+
+```yaml
+---
+project: <project-prefix>
+screen: <kebab-case-screen-name>
+purpose: <first paragraph from wireframe>
+theme: <project default theme>
+navigation: <from Navigation annotation>
+---
+
+## Layout
+
+<ASCII wireframe, copied verbatim>
+
+## Design Tokens
+
+<Extracted from annotation table — list each component + token pair>
+
+## Constraints
+
+- Scroll: <from Scroll annotation>
+- States: <from States annotation — loading, empty, error>
+- <any additional constraints from annotations>
+
+## Accessibility
+
+<From Accessibility annotation bullets>
+```
+
+### Automated Conversion
+
+For batch wireframe-to-brief conversion, use the script:
+
+```bash
+bun scripts/wireframe-to-brief.ts <wireframe-markdown-path>
+```
+
+This parses the wireframe markdown, extracts per-screen data, and outputs one brief file per screen to `/tmp/forge-briefs/`. See `scripts/wireframe-to-brief.ts` for details.
+
+When Joel approves a wireframe direction, generate the brief (manually or via script) and hand off to Design Forge.
 
 ---
 

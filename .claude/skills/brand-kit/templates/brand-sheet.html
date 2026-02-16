@@ -20,6 +20,19 @@
     --brand-900: #2e2e2e;
     --brand-950: #1f1f1f;
 
+    /* Secondary shades (50-950) — defaults to transparent, shown via JS if populated */
+    --secondary-50: transparent;
+    --secondary-100: transparent;
+    --secondary-200: transparent;
+    --secondary-300: transparent;
+    --secondary-400: transparent;
+    --secondary-500: transparent;
+    --secondary-600: transparent;
+    --secondary-700: transparent;
+    --secondary-800: transparent;
+    --secondary-900: transparent;
+    --secondary-950: transparent;
+
     /* Semantic colors */
     --success-subtle: #e8f5e9;
     --success-light: #a5d6a7;
@@ -169,6 +182,19 @@
   .neutral-900 { background: var(--neutral-900); }
   .neutral-950 { background: var(--neutral-950); }
 
+  /* Secondary shades */
+  .secondary-50 { background: var(--secondary-50); }
+  .secondary-100 { background: var(--secondary-100); }
+  .secondary-200 { background: var(--secondary-200); }
+  .secondary-300 { background: var(--secondary-300); }
+  .secondary-400 { background: var(--secondary-400); }
+  .secondary-500 { background: var(--secondary-500); }
+  .secondary-600 { background: var(--secondary-600); }
+  .secondary-700 { background: var(--secondary-700); }
+  .secondary-800 { background: var(--secondary-800); }
+  .secondary-900 { background: var(--secondary-900); }
+  .secondary-950 { background: var(--secondary-950); }
+
   /* === Semantic Colors === */
   .semantic-grid {
     display: grid;
@@ -296,6 +322,24 @@
     <div class="swatch brand-800 light-text"><span class="shade-label">800</span></div>
     <div class="swatch brand-900 light-text"><span class="shade-label">900</span></div>
     <div class="swatch brand-950 light-text"><span class="shade-label">950</span></div>
+  </div>
+</div>
+
+<!-- Secondary Palette (hidden by default, shown if populated) -->
+<div class="section" id="secondary-section" style="display: none;">
+  <h2>Secondary Palette</h2>
+  <div class="swatch-row">
+    <div class="swatch secondary-50 dark-text"><span class="shade-label">50</span></div>
+    <div class="swatch secondary-100 dark-text"><span class="shade-label">100</span></div>
+    <div class="swatch secondary-200 dark-text"><span class="shade-label">200</span></div>
+    <div class="swatch secondary-300 dark-text"><span class="shade-label">300</span></div>
+    <div class="swatch secondary-400 light-text"><span class="shade-label">400</span></div>
+    <div class="swatch secondary-500 light-text"><span class="shade-label">500</span></div>
+    <div class="swatch secondary-600 light-text"><span class="shade-label">600</span></div>
+    <div class="swatch secondary-700 light-text"><span class="shade-label">700</span></div>
+    <div class="swatch secondary-800 light-text"><span class="shade-label">800</span></div>
+    <div class="swatch secondary-900 light-text"><span class="shade-label">900</span></div>
+    <div class="swatch secondary-950 light-text"><span class="shade-label">950</span></div>
   </div>
 </div>
 
@@ -455,6 +499,18 @@
     <span class="type-preview" style="font-size: 11px; font-weight: 400;">The quick brown fox jumps over the lazy dog</span>
   </div>
 </div>
+
+
+<script>
+  // Show secondary palette section if --secondary-500 is not the default transparent
+  (function() {
+    const secondary500 = getComputedStyle(document.documentElement)
+      .getPropertyValue('--secondary-500').trim();
+    if (secondary500 && secondary500 !== 'transparent') {
+      document.getElementById('secondary-section').style.display = '';
+    }
+  })();
+</script>
 
 </body>
 </html>

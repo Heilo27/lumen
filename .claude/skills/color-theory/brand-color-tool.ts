@@ -8,6 +8,8 @@
  *
  * Commands:
  *   brand-palette <hex> [--mode mono|analogous|complementary]
+ *   secondary-palette <hex> [--secondary <hex>]
+ *   player-colors <count> --background <hex> [--avoid-hue <degrees>]
  *   semantic-colors <primary-hex>
  *   neutral-scale <hex>
  *   dark-adapt <palette-json-path>
@@ -163,6 +165,131 @@ function brandPalette(
     seed: hex,
     mode,
     shades,
+  };
+}
+
+function secondaryPalette(primaryHex: string, secondaryHex?: string) {
+  const primaryOklch = hexToOklch(primaryHex);
+
+  // If no secondary provided, compute complementary hue at 80% chroma
+  let secondarySeedHex: string;
+  if (secondaryHex) {
+    secondarySeedHex = secondaryHex;
+  } else {
+    const compHue = (primaryOklch.h + 180) % 360;
+    const compChroma = primaryOklch.c * 0.8;
+    secondarySeedHex = oklchToHex(primaryOklch.l, compChroma, compHue);
+  }
+
+  // Generate an 11-shade ramp using mono mode at the secondary hue
+  const bg = new BackgroundColor({
+    name: "white",
+    colorKeys: ["#ffffff"],
+    ratios: [1],
+  });
+
+  const ratios = Object.fromEntries(
+    Object.entries(SHADE_TARGETS).map(([shade, ratio]) => [shade, ratio])
+  );
+
+  const color = new LeoColor({
+    name: "secondary",
+    colorKeys: [secondarySeedHex] as any,
+    colorspace: "OKLCH" as any,
+    ratios,
+    smooth: true,
+    output: "HEX",
+  });
+
+  const theme = new Theme({
+    colors: [color],
+    backgroundColor: bg,
+    lightness: 100,
+    output: "HEX",
+    formula: "wcag2",
+  });
+
+  const shades: Record<string, any> = {};
+  for (const group of theme.contrastColors) {
+    if ("name" in group && group.name === "secondary") {
+      for (const val of group.values) {
+        const shade = val.name.replace("secondary", "");
+        const actualContrast = contrastRatio(val.value, "#ffffff");
+        shades[shade] = {
+          hex: val.value,
+          targetContrast: val.contrast,
+          actualContrast: parseFloat(actualContrast.toFixed(2)),
+          wcag: wcagRating(actualContrast),
+          oklch: hexToOklch(val.value),
+        };
+      }
+    }
+  }
+
+  return {
+    primarySeed: primaryHex,
+    secondarySeed: secondarySeedHex,
+    mode: "mono",
+    shades,
+  };
+}
+
+function playerColors(
+  count: number,
+  backgroundHex: string,
+  avoidHue?: number
+) {
+  const bgOklch = hexToOklch(backgroundHex);
+  const bgIsLight = bgOklch.l > 0.5;
+
+  // Fixed lightness and chroma targets for perceptual uniformity
+  let targetL = bgIsLight ? 0.45 : 0.65;
+  const targetC = 0.15;
+
+  // Distribute hues evenly, offset from avoidHue if specified
+  const hueOffset = avoidHue !== undefined ? (avoidHue + 360 / (count * 2)) % 360 : 0;
+  const hueStep = 360 / count;
+
+  const colors: Array<{
+    index: number;
+    hex: string;
+    oklch: { l: number; c: number; h: number };
+    contrastOnBg: number;
+    wcag: string;
+  }> = [];
+
+  for (let i = 0; i < count; i++) {
+    const hue = (hueOffset + i * hueStep) % 360;
+    let l = targetL;
+    let hex = oklchToHex(l, targetC, hue);
+    let cr = contrastRatio(hex, backgroundHex);
+
+    // Nudge lightness to meet WCAG AA (4.5:1) on background
+    const maxNudges = 20;
+    for (let n = 0; n < maxNudges; n++) {
+      const roundedCr = Math.round(cr * 100) / 100;
+      if (roundedCr >= 4.5) break;
+      // Move lightness away from background
+      l += bgIsLight ? -0.02 : 0.02;
+      l = Math.max(0.1, Math.min(0.95, l));
+      hex = oklchToHex(l, targetC, hue);
+      cr = contrastRatio(hex, backgroundHex);
+    }
+
+    colors.push({
+      index: i,
+      hex,
+      oklch: { l, c: targetC, h: hue },
+      contrastOnBg: parseFloat(cr.toFixed(2)),
+      wcag: wcagRating(cr),
+    });
+  }
+
+  return {
+    count,
+    background: backgroundHex,
+    avoidHue: avoidHue ?? null,
+    colors,
   };
 }
 
@@ -484,9 +611,24 @@ try {
       console.log(exportTokens(palette, format as any));
       break;
     }
+    case "secondary-palette": {
+      const hex = args[1];
+      if (!hex) throw new Error("Usage: secondary-palette <hex> [--secondary <hex>]");
+      const secondary = getFlag("secondary");
+      console.log(JSON.stringify(secondaryPalette(hex, secondary), null, 2));
+      break;
+    }
+    case "player-colors": {
+      const countStr = args[1];
+      const bg = getFlag("background");
+      if (!countStr || !bg) throw new Error("Usage: player-colors <count> --background <hex> [--avoid-hue <degrees>]");
+      const avoid = getFlag("avoid-hue");
+      console.log(JSON.stringify(playerColors(parseInt(countStr, 10), bg, avoid ? parseFloat(avoid) : undefined), null, 2));
+      break;
+    }
     default:
       console.error(`Unknown command: ${command}`);
-      console.error("Commands: brand-palette, semantic-colors, neutral-scale, dark-adapt, export");
+      console.error("Commands: brand-palette, secondary-palette, player-colors, semantic-colors, neutral-scale, dark-adapt, export");
       process.exit(1);
   }
 } catch (err: any) {
