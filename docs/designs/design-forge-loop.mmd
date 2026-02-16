@@ -1,0 +1,43 @@
+---
+title: Design Forge — Core Loop
+---
+flowchart TD
+    Brief["📋 Design Brief\n(YAML + Markdown)"]
+    Resolve["🔍 Token Resolver\nRead project design tokens\nIndex component library"]
+    Generate["⚡ Generate SwiftUI\nGrounded in tokens +\ncomponents + HIG"]
+    Build["🔨 Build\nxcodebuild incremental\n→ simulator"]
+    Capture["📸 Capture\nAXe screenshot +\naccessibility tree"]
+
+    subgraph "Hybrid Evaluator"
+        Numeric["🔢 Numeric Checks\nContrast ratios\nTouch targets ≥ 44pt\nSpacing vs tokens\nElement presence"]
+        Rubric["📊 Rubric Eval\nLayout · Typography\nColor · Composition\nPlatform · A11y"]
+        Compliance["📋 Brief Compliance\nAll sections present?\nCorrect tokens used?\nLayout matches spec?"]
+    end
+
+    Decide{{"Issues found?"}}
+    CanFix{{"Round < 3 &\nnot plateaued?"}}
+    Diagnose["🔧 Diagnose\nActionable fix instructions\nper issue"]
+    Present["🖼️ Gallery\nRound-over-round screenshots\nScores · Remaining issues\nGenerated code"]
+
+    Brief --> Resolve
+    Resolve --> Generate
+    Generate --> Build
+    Build --> Capture
+    Capture --> Numeric
+    Capture --> Rubric
+    Capture --> Compliance
+    Numeric --> Decide
+    Rubric --> Decide
+    Compliance --> Decide
+    Decide -- "No major issues" --> Present
+    Decide -- "Issues found" --> CanFix
+    CanFix -- "Yes" --> Diagnose
+    Diagnose --> Generate
+    CanFix -- "No — present best" --> Present
+
+    style Brief fill:#2d5a27,stroke:#4a8,color:#fff
+    style Present fill:#1a3a5c,stroke:#4a8,color:#fff
+    style Decide fill:#5a3a1a,stroke:#c84,color:#fff
+    style CanFix fill:#5a3a1a,stroke:#c84,color:#fff
+    style Generate fill:#3a2a5a,stroke:#84c,color:#fff
+    style Diagnose fill:#5a1a2a,stroke:#c48,color:#fff
