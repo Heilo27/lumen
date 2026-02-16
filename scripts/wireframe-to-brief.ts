@@ -47,18 +47,24 @@ function parseWireframe(content: string): ScreenData[] {
     const section = content.slice(start, end);
     const name = matches[i].name;
 
-    // Extract purpose: first non-heading, non-empty paragraph
-    const lines = section.split("\n");
+    // Extract purpose from **Purpose:** annotation or first plain paragraph
+    const purposeMatch = section.match(/\*\*Purpose:\*\*\s*(.+)/);
     let purpose = "";
-    let pastHeading = false;
-    for (const line of lines) {
-      if (line.startsWith("## ")) {
-        pastHeading = true;
-        continue;
-      }
-      if (pastHeading && line.trim() && !line.startsWith("```") && !line.startsWith("|") && !line.startsWith("**")) {
-        purpose = line.trim();
-        break;
+    if (purposeMatch) {
+      purpose = purposeMatch[1].trim();
+    } else {
+      // Fallback: first non-heading, non-empty, non-annotation paragraph
+      const lines = section.split("\n");
+      let pastHeading = false;
+      for (const line of lines) {
+        if (line.startsWith("## ")) {
+          pastHeading = true;
+          continue;
+        }
+        if (pastHeading && line.trim() && !line.startsWith("```") && !line.startsWith("|") && !line.startsWith("**")) {
+          purpose = line.trim();
+          break;
+        }
       }
     }
 
