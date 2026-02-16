@@ -1,0 +1,57 @@
+#!/bin/bash
+# invoke — Entry point for external callers (e.g., Jarvis) to run Lumen headless.
+#
+# Usage:
+#   invoke "Design review of WKS PlayTabView"       # Inline task
+#   invoke --brief path/to/brief.md                  # Brief file
+#   invoke --file path/to/task.md                    # Task file (any format)
+#
+# Examples:
+#   ~/Development/design-specialist/scripts/invoke "Quick design review: PlayTabView.swift"
+#   ~/Development/design-specialist/scripts/invoke --brief docs/designs/game-setup-brief.md
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+usage() {
+  echo "Usage: invoke <task-string>"
+  echo "       invoke --brief <brief-file>"
+  echo "       invoke --file <task-file>"
+  exit 1
+}
+
+if [ $# -eq 0 ]; then
+  usage
+fi
+
+case "$1" in
+  --brief)
+    [ $# -lt 2 ] && usage
+    BRIEF_PATH="$2"
+    if [ ! -f "$BRIEF_PATH" ]; then
+      echo "Error: Brief file not found: $BRIEF_PATH" >&2
+      exit 1
+    fi
+    TASK="Run design forge from this brief:\n\n$(cat "$BRIEF_PATH")"
+    ;;
+  --file)
+    [ $# -lt 2 ] && usage
+    FILE_PATH="$2"
+    if [ ! -f "$FILE_PATH" ]; then
+      echo "Error: Task file not found: $FILE_PATH" >&2
+      exit 1
+    fi
+    TASK="$(cat "$FILE_PATH")"
+    ;;
+  --help|-h)
+    usage
+    ;;
+  *)
+    TASK="$*"
+    ;;
+esac
+
+cd "$PROJECT_DIR"
+exec claude -p "$TASK" --output-format text

@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/projects/
+.claude/settings.local.json
+
+# Temporary files
+/tmp/
+*.png.tmp

@@ -1,0 +1,134 @@
+#!/bin/bash
+# best-sim — Discover the best available iOS/iPadOS simulator UDID.
+#
+# Usage:
+#   best-sim                  # Best iPhone (default)
+#   best-sim --ipad           # Best iPad
+#   best-sim --all            # Print all available devices (table)
+#   best-sim --name           # Print device name instead of UDID
+#
+# Examples:
+#   xcodebuild build -scheme MyApp -destination "id=$(best-sim)" -quiet
+#   xcodebuild test  -scheme MyApp -destination "id=$(best-sim --ipad)"
+#   xcrun simctl boot "$(best-sim)"
+
+set -euo pipefail
+
+MODE="iphone"
+OUTPUT="udid"
+
+for arg in "$@"; do
+  case "$arg" in
+    --ipad)  MODE="ipad" ;;
+    --all)   MODE="all" ;;
+    --name)  OUTPUT="name" ;;
+    --help|-h)
+      echo "Usage: best-sim [--ipad] [--all] [--name]"
+      echo ""
+      echo "  (default)   Best iPhone UDID"
+      echo "  --ipad      Best iPad UDID"
+      echo "  --all       List all available simulators"
+      echo "  --name      Output device name instead of UDID"
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $arg" >&2
+      exit 1
+      ;;
+  esac
+done
+
+# Query available simulators as JSON
+JSON=$(xcrun simctl list devices available -j 2>/dev/null)
+
+if [ "$MODE" = "all" ]; then
+  echo "$JSON" | python3 -c "
+import json, sys
+data = json.load(sys.stdin)
+print(f\"{'Name':<30} {'Runtime':<15} {'UDID':<40} {'State'}\")
+print('-' * 95)
+for runtime, devices in sorted(data['devices'].items()):
+    rt = runtime.split('.')[-1].replace('-', ' ')
+    for d in devices:
+        if d['isAvailable']:
+            print(f\"{d['name']:<30} {rt:<15} {d['udid']:<40} {d['state']}\")
+"
+  exit 0
+fi
+
+# Pick the best device for the requested mode
+echo "$JSON" | python3 -c "
+import json, sys
+
+mode = '$MODE'
+output = '$OUTPUT'
+data = json.load(sys.stdin)
+
+devices = []
+for runtime, devs in data['devices'].items():
+    # Only iOS runtimes
+    if 'iOS' not in runtime and 'iphonesimulator' not in runtime.lower():
+        continue
+    # Extract version for sorting (prefer latest)
+    parts = runtime.split('.')
+    version = 0
+    for p in parts:
+        for seg in p.split('-'):
+            try:
+                version = version * 100 + int(seg)
+            except ValueError:
+                pass
+    for d in devs:
+        if d['isAvailable']:
+            devices.append({
+                'name': d['name'],
+                'udid': d['udid'],
+                'state': d['state'],
+                'version': version,
+            })
+
+if not devices:
+    print('ERROR: No available simulators found', file=sys.stderr)
+    sys.exit(1)
+
+# Filter by device type
+if mode == 'iphone':
+    filtered = [d for d in devices if 'iPhone' in d['name']]
+elif mode == 'ipad':
+    filtered = [d for d in devices if 'iPad' in d['name']]
+else:
+    filtered = devices
+
+if not filtered:
+    print(f'ERROR: No {mode} simulators found', file=sys.stderr)
+    sys.exit(1)
+
+# Rank devices by preference
+def rank(d):
+    name = d['name']
+    score = d['version']  # Higher version = better (primary sort)
+
+    # Prefer Pro models, then standard, then mini/SE/Air
+    if 'Pro Max' in name:
+        score += 50
+    elif 'Pro' in name:
+        score += 40
+    elif 'Air' in name:
+        score += 20
+    elif 'mini' in name or '16e' in name:
+        score += 10
+
+    # Prefer booted simulators (avoid unnecessary boot)
+    if d['state'] == 'Booted':
+        score += 100
+
+    return score
+
+filtered.sort(key=rank, reverse=True)
+best = filtered[0]
+
+if output == 'name':
+    print(best['name'])
+else:
+    print(best['udid'])
+"
