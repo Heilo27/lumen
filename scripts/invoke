@@ -54,4 +54,13 @@ case "$1" in
 esac
 
 cd "$PROJECT_DIR"
-exec claude -p "$TASK" --output-format text
+
+# Unset CLAUDECODE env var — required for nested Claude Code sessions
+unset CLAUDECODE 2>/dev/null || true
+
+# Pre-approve tools needed for headless design work.
+# Settings.local.json also has these, but --allowedTools ensures
+# headless mode never blocks on permission prompts.
+ALLOWED_TOOLS="Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash,mcp__sosumi__searchAppleDocumentation,mcp__sosumi__fetchAppleDocumentation"
+
+exec claude -p "$TASK" --output-format text --allowedTools "$ALLOWED_TOOLS"
