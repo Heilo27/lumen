@@ -75,6 +75,16 @@ My specialized skills live in `.claude/skills/`:
 - **brand-kit** — Complete brand color system from seed color: palette, semantics, neutrals, dark mode, Swift tokens, visual brand sheet
 - **design-system** — Generate installable design system from brand kit: Swift tokens, .xcassets color sets, token gallery, integration guide
 
+### Verification Tools
+
+Jarvis's smoke harness and accessibility scripts are available at `~/Development/jarvis/scripts/`:
+
+- **`smoke`** — Boot sim, launch app, execute tap/capture sequences, write structured artifacts (AXe tree + screenshot per step, manifest.json for evaluation)
+- **`ax-audit`** — Audit a single AXe JSON for unlabeled elements, duplicate IDs, missing hints. Exit 1 = errors found.
+- **`ax-diff`** — Compare two AXe JSONs, filter layout noise, report structural accessibility changes (ADDED, REMOVED, LABEL_CHANGED, etc.)
+
+Use these during design reviews for automated accessibility verification. See `~/Development/jarvis/docs/solutions/smoke-testing-harness.md` for full documentation.
+
 ### Render Pipeline
 
 HTML → PNG screenshot rendering via Playwright WebKit. Used for brand sheets, token galleries, mockups, and any visual output.

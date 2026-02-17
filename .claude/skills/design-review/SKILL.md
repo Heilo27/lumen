@@ -221,10 +221,31 @@ grep -rn 'Color(red:\|Color(#\|UIColor(red:\|\.init(red:' \
 
 | Criterion | What to Check | Tool |
 |-----------|---------------|------|
-| Labels | All interactive elements labeled | AXe `describe-ui` |
-| Identifiers | Key elements have `accessibilityIdentifier` | AXe tree |
+| Labels | All interactive elements labeled | `ax-audit` |
+| Identifiers | Key elements have unique `accessibilityIdentifier` | `ax-audit` |
+| Duplicate IDs | No interactive elements share an AXUniqueId | `ax-audit` |
 | Headings | Screen has heading hierarchy for VoiceOver | AXe tree (type=Heading) |
 | Traits | Buttons are buttons, links are links | AXe tree (role) |
+| Screen diffs | Accessibility changes between screens are intentional | `ax-diff` |
+
+**Automated accessibility gate:**
+```bash
+SMOKE=~/Development/jarvis/scripts/smoke
+AUDIT=~/Development/jarvis/scripts/ax-audit
+DIFF=~/Development/jarvis/scripts/ax-diff
+
+# Capture screens
+$SMOKE --bundle-id <BUNDLE_ID> -- label:screen1 capture tap:165,914 wait:1 label:screen2 capture
+
+# Audit each capture (exit 1 = errors found)
+$AUDIT artifacts/<dir>/01-screen1.json
+$AUDIT artifacts/<dir>/02-screen2.json
+
+# Compare screens for structural accessibility changes
+$DIFF artifacts/<dir>/01-screen1.json artifacts/<dir>/02-screen2.json
+```
+
+**ax-audit reports:** UNLABELED (error), DUPLICATE_ID (error), NO_ID (warning), NO_HINT (warning). Errors block; warnings are advisory.
 
 ### Animation & Motion
 
