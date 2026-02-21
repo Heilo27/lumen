@@ -56,6 +56,8 @@ Then establish context:
 - **Design system**: Which project's tokens apply? (WKS*, HTW*, BS*)
 - **Existing patterns**: Are there similar screens in the app to reference?
 
+**Research the pattern:** Before wireframing, search sosumi for the primary UI pattern. Check `docs/playbooks/design-research.md` HIG Quick-Reference Index for the right query or fetch path. Check `docs/research/` for existing notes — reuse if available. For unfamiliar patterns or when Joel asks for alternatives, use the exemplar study template (`docs/playbooks/exemplar-study-template.md`) for deeper exploration.
+
 Read the project's design system reference in `docs/projects/` and the screen inventory from `docs/ux/` if available.
 
 If the Screen Story reveals the screen is trying to do too much (multiple primary actions, no clear purpose), stop and discuss with Joel before wireframing.

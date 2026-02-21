@@ -6,6 +6,18 @@ description: Closed-loop agentic design for JAMDOG SwiftUI projects. Takes a des
   variant mode (2-3 structural options for comparison). Produces verified, design-system-consistent
   screens from intent specifications.
 user-invocable: true
+hooks:
+  SessionStart:
+    - hooks:
+        - type: prompt
+          prompt: |
+            RESEARCH GATE: Before generating any design, complete Step 0 (Research)
+            from the design-forge protocol. Check docs/research/ for existing notes
+            on this pattern. If none exist, search sosumi for the relevant HIG pattern
+            and write findings to docs/research/. Do not proceed to briefing until
+            research is captured. See docs/playbooks/design-research.md for the
+            protocol and HIG quick-reference index.
+          once: true
 ---
 
 # Design Forge
@@ -58,6 +70,35 @@ The generator MUST use real token names from these files. Never invent token val
 ---
 
 ## The Protocol
+
+### Step 0: Research
+
+Before designing, research the pattern. Two tiers — Light is the default; Deep when the situation demands it.
+
+#### Light Research (Default — Every Forge)
+
+1. **Read the project design system** — tokens, components, existing patterns from `docs/projects/`
+2. **Check existing research** — search `docs/research/` for notes on this pattern. If a relevant note exists and is < 30 days old, reuse it and skip to step 5.
+3. **Search sosumi** for the primary UI pattern — use the HIG Quick-Reference Index in `docs/playbooks/design-research.md` for the right query or fetch path
+4. **Write a research note** — 5-bullet summary to `docs/research/{YYYY-MM-DD}-{pattern}.md` (see format in `docs/playbooks/design-research.md`)
+5. **Feed forward** — reference the research note in the design brief's Layout section. Cite specific Apple patterns that inform layout decisions.
+
+#### Deep Research (When Needed)
+
+Trigger deep research when:
+- The pattern is unfamiliar (you haven't designed this type of screen before)
+- The brief explicitly requests exploration or alternatives
+- Joel asks "how do others handle this?" or "what does Apple do here?"
+
+Deep research adds:
+1. **Fetch the full HIG page** via `fetchAppleDocumentation` (not just search results)
+2. **Search adjacent patterns** — related HIG pages that inform the design
+3. **Study 2-3 exemplar apps** — use `docs/playbooks/exemplar-study-template.md`. Pick apps from its "Which Apps to Study" table.
+4. **Synthesize a pattern brief** — write extended research note to `docs/research/`
+
+See `docs/playbooks/design-research.md` for the complete protocol, sosumi usage guide, and capture formats.
+
+---
 
 ### Step 1: Brief
 

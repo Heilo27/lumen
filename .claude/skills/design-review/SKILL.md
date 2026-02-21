@@ -454,6 +454,39 @@ After completing a design review, report findings as:
 | Design Discipline | Pass/Minor/Major | ... |
 | View Architecture | Pass/Minor/Major | ... |
 
+### Structural Verdict
+
+Before listing individual issues, render a verdict on the screen's fundamental design:
+
+- **REFINE** — The screen's structure is sound. Issues are cosmetic or incremental. Fix the specifics.
+- **REDESIGN** — The screen has structural problems (unclear purpose, redundant actions, wrong patterns). Patching symptoms won't fix it. Recommend what it should be instead, not how to fix what's there.
+
+If the verdict is REDESIGN, **research before prescribing.** Don't guess at the correct pattern — find it:
+
+1. **Search sosumi** for the pattern that should replace the current design. Use the HIG Quick-Reference Index in `docs/playbooks/design-research.md` for the right query or fetch path.
+2. **Identify 1-2 Apple apps** that handle this pattern correctly. Check the "Which Apps to Study" table in `docs/playbooks/exemplar-study-template.md`.
+3. **Include specific Apple guidance and exemplar observations** in the recommendation.
+
+Then lead with what the screen SHOULD be — the ideal Screen Story, the correct pattern, what Apple does in this situation. List the structural failures as evidence. Don't soften the message to preserve sunk cost. A well-polished broken screen is still broken.
+
+**REDESIGN section format:**
+
+```
+### Structural Verdict: REDESIGN
+
+**Research:**
+- Fetched: {sosumi path or search query used}
+- Exemplar: {Apple app and how it handles this pattern}
+- HIG Guidance: {Key quote or principle}
+
+**What this screen should be:**
+{Ideal Screen Story based on research}
+
+**Structural failures:**
+1. {Issue backed by HIG reference}
+2. ...
+```
+
 ### Issues Found
 1. ...
 
@@ -470,3 +503,4 @@ After completing a design review, report findings as:
 - **Don't trust color names.** "Blue" looks different on every display. Use hex values and contrast ratios.
 - **Don't review in isolation.** Look at the screen in context of the navigation flow, not just standalone.
 - **Don't confuse "different from what I expected" with "wrong."** Evaluate against the rubric, not assumptions.
+- **Don't patch broken foundations.** If the Design Discipline dimension reveals structural failures (multiple primary actions, unclear purpose, wrong modality), the verdict is REDESIGN — not a list of incremental fixes. Say what it should be, not how to bandage what's there.
