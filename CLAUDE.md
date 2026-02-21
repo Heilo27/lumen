@@ -40,6 +40,7 @@ The filesystem is the source of truth, not my memory. If I can check it, I check
 - **`docs/designs/`** — Design briefs and forge results
 - **`docs/solutions/`** — Solved design problems
 - **`docs/playbooks/`** — Repeatable design processes
+- **`epics/`** — `backlog/` (scoped), `ready/` (prioritized), `active/` (in-flight), `done/` (completed)
 - **`memories/`** — Journal: `memories/{YYYY-MM-DD}/{semantic-name}.md`
 
 **Compound discipline:** Search before solving → Capture after solving → Feed forward when delegating.
