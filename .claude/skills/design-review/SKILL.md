@@ -320,6 +320,33 @@ grep -rn '\.destructive\|\.red\|delete\|remove' --include="*.swift" \
 - Error messages: "[What happened]. [What to do]." — e.g. "Couldn't save the game. Check your connection and try again."
 - Destructive confirmations name the target: "Delete 'Family Game Night'?" not "Are you sure?"
 
+### Design Discipline
+
+Structural design quality — catches redundant actions, wrong modality, excessive decoration, unclear purpose. A screen can score perfectly on spacing and typography and still confuse users if it violates these constraints. See `docs/hig/design-discipline.md` for the full reference.
+
+| Criterion | What to Check | Tool |
+|-----------|---------------|------|
+| Screen purpose | Can the screen's purpose be stated in ONE sentence? | Brief/spec |
+| Primary action | Is there exactly ONE visually prominent primary action? | Screenshot + AXe |
+| Redundant controls | Does each action have exactly ONE control? No duplicates? | AXe button count + Screenshot |
+| Modality | Push for browsing, modal for self-contained creation? Correct? | Code review (presentation style) |
+| Progressive disclosure | Information layered (curated → detail on demand)? Or everything shown at once? | Screenshot |
+| Button hierarchy | At most ONE .borderedProminent? Others visually subordinate? | Code grep + Screenshot |
+| Shadow restraint | Shadows used only for elevation (0-2 levels)? No decorative shadows? | Code grep + Screenshot |
+| Deference | Does the UI support content without competing with it? | Screenshot |
+
+**Compliance checks:**
+```bash
+# Multiple .borderedProminent buttons (should be exactly 0 or 1)
+grep -rn 'borderedProminent' --include="*.swift" <path> | wc -l
+
+# Shadow usage — should be minimal and intentional
+grep -rn '\.shadow(' --include="*.swift" <path> | head -10
+
+# Modal presentations — verify each is a self-contained task
+grep -rn '\.sheet(\|\.fullScreenCover(' --include="*.swift" <path> | head -10
+```
+
 ### View Architecture
 
 Code-level checks for SwiftUI composition quality. Not visual — these catch structural problems that lead to bugs and maintenance pain.
@@ -424,6 +451,7 @@ After completing a design review, report findings as:
 | Composition | Pass/Minor/Major | ... |
 | Platform | Pass/Minor/Major | ... |
 | Accessibility | Pass/Minor/Major | ... |
+| Design Discipline | Pass/Minor/Major | ... |
 | View Architecture | Pass/Minor/Major | ... |
 
 ### Issues Found

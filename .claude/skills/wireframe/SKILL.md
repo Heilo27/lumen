@@ -40,16 +40,25 @@ The goal is to capture **structure and hierarchy**, not visual polish. Fonts, co
 
 ## The Protocol
 
-### Step 1: Context
+### Step 1: Screen Story
 
-Before wireframing, understand:
-- **Screen purpose**: What does the user accomplish here?
+Before wireframing, answer the Five Questions (see `docs/hig/design-discipline.md`):
+
+1. **What is this screen FOR?** (One sentence. If you need two, it does too much.)
+2. **What is the user's primary action?** (ONE. Not three.)
+3. **What information does the user need?** (Only that. Nothing else.)
+4. **What would confuse a new user in 3 seconds?** (Remove it.)
+5. **What can be removed?** (Remove it.)
+
+Then establish context:
 - **Navigation context**: How is this screen presented? (pushed, sheet, tab, etc.)
 - **Data contract**: What data does this screen display/collect?
 - **Design system**: Which project's tokens apply? (WKS*, HTW*, BS*)
 - **Existing patterns**: Are there similar screens in the app to reference?
 
 Read the project's design system reference in `docs/projects/` and the screen inventory from `docs/ux/` if available.
+
+If the Screen Story reveals the screen is trying to do too much (multiple primary actions, no clear purpose), stop and discuss with Joel before wireframing.
 
 ### Step 2: Wireframe
 
@@ -108,10 +117,17 @@ Generate an ASCII wireframe using this notation:
 
 ### Step 3: Annotate
 
-Below each wireframe, add structured annotations:
+Below each wireframe, add structured annotations. Always start with the Screen Story:
 
 ```markdown
 ### Annotations
+
+**Screen Story:**
+1. Purpose: [One sentence]
+2. Primary Action: [The ONE thing]
+3. Information Needed: [Only what's required]
+4. Confusion Points: [What to watch for]
+5. What Can Be Removed: [What's not essential]
 
 **Navigation:** Pushed from Main Menu
 **Scroll:** Vertical, entire content area

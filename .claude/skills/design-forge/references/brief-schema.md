@@ -56,6 +56,22 @@ How the screen is presented in the app's navigation structure:
 
 ## Sections
 
+### Screen Story (Required)
+
+Answer all five questions before proceeding to layout. See `docs/hig/design-discipline.md` for the full rationale.
+
+```markdown
+## Screen Story
+
+1. **Purpose:** [One sentence — what is this screen for?]
+2. **Primary Action:** [The ONE thing the user does here]
+3. **Information Needed:** [Only what the user needs to take that action]
+4. **Confusion Points:** [What would confuse a new user within 3 seconds?]
+5. **What Can Be Removed:** [What can be removed without losing functionality?]
+```
+
+This section gates the design — if the answers reveal multiple primary actions or unclear purpose, the screen must be redesigned before generating code.
+
 ### Layout (Required)
 
 Describe the visual structure from top to bottom. Be specific about:
@@ -199,6 +215,14 @@ purpose: Dashboard showing aggregate statistics across all games played
 theme: berryApricot
 navigation: pushed
 ---
+
+## Screen Story
+
+1. **Purpose:** Show a player's aggregate statistics across all games played
+2. **Primary Action:** Review personal game performance and trends
+3. **Information Needed:** Win/loss record, streaks, averages, recent game results
+4. **Confusion Points:** Too many stat categories at once; unclear which stats matter most
+5. **What Can Be Removed:** Detailed per-game breakdowns (belong on a drill-down screen)
 
 ## Layout
 

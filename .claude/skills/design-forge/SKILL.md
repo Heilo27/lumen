@@ -61,9 +61,9 @@ The generator MUST use real token names from these files. Never invent token val
 
 ### Step 1: Brief
 
-If the user provides a design brief file, read and validate it against `references/brief-schema.md`.
+If the user provides a design brief file, read and validate it against `references/brief-schema.md`. **Verify the brief includes a `## Screen Story` section with all Five Questions answered.** If the Screen Story reveals multiple primary actions or unclear purpose, stop and discuss with Joel before generating.
 
-If the user describes what they want in natural language, create a brief:
+If the user describes what they want in natural language, create a brief — starting with the Screen Story:
 
 ```yaml
 ---
