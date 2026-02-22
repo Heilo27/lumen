@@ -12,13 +12,15 @@ hooks:
     - hooks:
         - type: prompt
           prompt: |
-            DESIGN HEALTH GATE (contextual): Before reviewing, check project health.
+            DESIGN HEALTH GATE: Before reviewing, check project readiness.
             Run the design-health skill for the target project. Check
             docs/health/ for a cached report from today. If none exists,
-            scan the project. If verdict is FOUNDATION, include the health
-            warning in the review header — but focus the review on
-            screen-specific issues, not project-wide token drift.
-            The health report provides context, not a blocker.
+            run both phases (brand identity check + token adoption scan).
+            If verdict is IDENTITY, halt — a review can't evaluate
+            whether design serves the brand if no brand exists. If
+            verdict is FOUNDATION, include the health warning in the
+            review header but proceed — focus on screen-specific issues,
+            not project-wide token drift.
           once: true
 ---
 

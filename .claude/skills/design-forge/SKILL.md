@@ -11,12 +11,14 @@ hooks:
     - hooks:
         - type: prompt
           prompt: |
-            DESIGN HEALTH GATE: Before designing, check project health.
+            DESIGN HEALTH GATE: Before designing, check project readiness.
             Run the design-health skill for the target project. Check
             docs/health/ for a cached report from today. If none exists,
-            scan the project. If verdict is FOUNDATION, halt and present
-            the health report — do not proceed to Research or Briefing.
-            See docs/playbooks/design-rally-process.md for the remedy.
+            run both phases (brand identity check + token adoption scan).
+            If verdict is IDENTITY, halt — the project has no visual
+            identity and design work is premature. If verdict is
+            FOUNDATION, halt — tokens have drifted and need a Design
+            Rally. Only proceed to Research Gate on READY verdict.
           once: true
         - type: prompt
           prompt: |

@@ -10,11 +10,14 @@ hooks:
     - hooks:
         - type: prompt
           prompt: |
-            DESIGN HEALTH GATE (advisory): Before wireframing, check project health.
+            DESIGN HEALTH GATE: Before wireframing, check project readiness.
             Run the design-health skill for the target project. Check
             docs/health/ for a cached report from today. If none exists,
-            scan the project. If verdict is FOUNDATION, warn Joel about
-            systemic token drift but proceed — wireframes are planning
+            run both phases (brand identity check + token adoption scan).
+            If verdict is IDENTITY, halt — even wireframes need brand
+            grounding. Component choices, visual weight, and tone all
+            depend on knowing what the project aspires to be. If verdict
+            is FOUNDATION, warn Joel but proceed — wireframes are planning
             artifacts and don't depend on code-level token adoption.
           once: true
 ---
