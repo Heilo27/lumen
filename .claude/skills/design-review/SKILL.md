@@ -7,6 +7,19 @@ description: Structured design review for JAMDOG iOS/macOS apps. Evaluates visua
   for contrast validation. Activates when evaluating visual design, reviewing UI screenshots,
   or building new screens.
 user-invocable: false
+hooks:
+  SessionStart:
+    - hooks:
+        - type: prompt
+          prompt: |
+            DESIGN HEALTH GATE (contextual): Before reviewing, check project health.
+            Run the design-health skill for the target project. Check
+            docs/health/ for a cached report from today. If none exists,
+            scan the project. If verdict is FOUNDATION, include the health
+            warning in the review header — but focus the review on
+            screen-specific issues, not project-wide token drift.
+            The health report provides context, not a blocker.
+          once: true
 ---
 
 # Design Review

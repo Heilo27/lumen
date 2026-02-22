@@ -5,6 +5,18 @@ description: ASCII wireframe generation for JAMDOG apps. Produces structured tex
   fidelity than Design Forge — used for early exploration, screen planning, and stakeholder
   alignment before committing to code.
 user-invocable: true
+hooks:
+  SessionStart:
+    - hooks:
+        - type: prompt
+          prompt: |
+            DESIGN HEALTH GATE (advisory): Before wireframing, check project health.
+            Run the design-health skill for the target project. Check
+            docs/health/ for a cached report from today. If none exists,
+            scan the project. If verdict is FOUNDATION, warn Joel about
+            systemic token drift but proceed — wireframes are planning
+            artifacts and don't depend on code-level token adoption.
+          once: true
 ---
 
 # Wireframe

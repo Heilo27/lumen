@@ -11,6 +11,15 @@ hooks:
     - hooks:
         - type: prompt
           prompt: |
+            DESIGN HEALTH GATE: Before designing, check project health.
+            Run the design-health skill for the target project. Check
+            docs/health/ for a cached report from today. If none exists,
+            scan the project. If verdict is FOUNDATION, halt and present
+            the health report — do not proceed to Research or Briefing.
+            See docs/playbooks/design-rally-process.md for the remedy.
+          once: true
+        - type: prompt
+          prompt: |
             RESEARCH GATE: Before generating any design, complete Step 0 (Research)
             from the design-forge protocol. Check docs/research/ for existing notes
             on this pattern. If none exist, search sosumi for the relevant HIG pattern
