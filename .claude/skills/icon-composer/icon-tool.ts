@@ -199,17 +199,20 @@ function iconPenK(size: number): string {
   const s = size;
   const vb = 512;
 
-  const cx = 190, penTop = 62, penBot = 450, bw = 54, hw = bw / 2;
-  const jy = 244;
-  const aw = 46;
-  const armRight = 398;
-  const upperEndY = 94;
-  const lowerEndY = 418;
-  const capH = 36, nibH = 62;
+  // Geometry v4: bold, commanding, fills the viewBox
+  // Thick strokes so the K has real visual mass, not just a bounding box
+  // Barrel left-of-center, arms sweep to right edge, full vertical extent
+  const cx = 148, penTop = 16, penBot = 496, bw = 100, hw = bw / 2;
+  const jy = 244;           // arm junction — slightly above center for optical balance
+  const aw = 80;            // arm stroke width — bold, assertive
+  const armRight = 496;     // arms reach to edge of viewBox
+  const upperEndY = 24;     // top of upper arm — near top edge
+  const lowerEndY = 488;    // bottom of lower arm — near bottom edge
+  const capH = 48, nibH = 84;
   const barrelBodyTop = penTop + capH;
   const nibStart = penBot - nibH;
-  const winCY = penTop + capH + 30, winH = 30, winW = 26;
-  const clipTop = penTop + 12, clipH = 50, clipW = 10;
+  const winCY = penTop + capH + 44, winH = 40, winW = 36;
+  const clipTop = penTop + 18, clipH = 70, clipW = 15;
 
   const bgColor = '#D4A843';
   const kColor = '#2C2418';
@@ -448,8 +451,8 @@ const concepts: Record<string, ConceptMeta> = {
     background: '#D4A843',
     generator: iconPenK,
     viewBox: 512,
-    defaultScale: 0.75,
-    defaultTranslation: [0, -12.6],
+    defaultScale: 0.9,
+    defaultTranslation: [0, 0],
   },
   penkcross: {
     name: 'Pen-K Cross',

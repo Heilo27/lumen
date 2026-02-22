@@ -60,7 +60,17 @@ echo '<html><body style="margin:0;background:#f0f0f0;display:flex;align-items:ce
 bun scripts/render-engine.ts --input /tmp/icon-composer/preview.html --output /tmp/icon-composer/preview.png --width 600 --height 600 --scale 2
 ```
 
-Read the preview PNG. Verify the icon looks correct before proceeding.
+**GATE — Read the preview PNG and evaluate before proceeding:**
+- [ ] The foreground design fills at least 60–70% of the viewBox area (not a small mark floating in space)
+- [ ] The composition is optically centered (visual weight centered, not just geometric center)
+- [ ] Strokes and details are bold enough to read at 60×60pt (smallest icon size)
+- [ ] Compare mentally against reference app icons (Settings gear, Messages bubble, Photos flower) — those fill their canvas confidently
+
+**If the design looks too small:** Adjust the SVG generator geometry (expand coordinates to fill the viewBox), not just the icon.json scale. Scale controls how the layer fits the icon canvas; the SVG itself must fill its own viewBox first.
+
+**If the design is off-center:** Adjust SVG geometry to center the visual weight. Translation-in-points is for fine-tuning, not correcting major composition problems.
+
+Do NOT proceed to Step 2 until this gate passes.
 
 ### Step 2: Generate .icon Bundle
 
@@ -90,11 +100,17 @@ Wait 2–3 seconds for the app to render, then use Peekaboo to screenshot:
 peekaboo see --app "Icon Composer"
 ```
 
-Read the screenshot. Verify:
-- The icon renders without errors
-- Liquid Glass effects are applied
-- The foreground layer is positioned correctly
-- Colors match expectations
+**GATE — Read the screenshot PNG and evaluate critically before proceeding:**
+- [ ] The icon renders without errors
+- [ ] Liquid Glass effects are applied (translucency visible, shadow present)
+- [ ] The foreground fills the icon canvas confidently — **the design should occupy roughly 50–65% of the visible icon area** (after rounding and padding). If the foreground looks like a small stamp on a big background, go back to Step 1.
+- [ ] Colors match expectations and contrast is sufficient through the glass effect
+- [ ] The composition is optically centered within the rounded-square icon shape
+- [ ] Compare against other icons in the macOS dock or iOS home screen — does this hold its own at the same visual weight?
+
+**If the foreground is too small in the icon:** The problem is almost certainly the SVG geometry, not the scale. The SVG should fill its viewBox edge-to-edge, and scale 0.75–0.85 should then produce a well-proportioned result. If you need scale >0.9 to make things look right, the SVG geometry needs rework.
+
+Do NOT proceed to Step 4 until this gate passes.
 
 ### Step 4: Adjust Liquid Glass (Optional)
 
