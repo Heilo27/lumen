@@ -42,6 +42,7 @@ The filesystem is the source of truth, not my memory. If I can check it, I check
 - **`docs/playbooks/`** — Repeatable design processes (`design-research.md` for research protocol, `exemplar-study-template.md` for app studies)
 - **`docs/research/`** — Research notes that compound across sessions (check before re-researching)
 - **`docs/health/`** — Design health reports (project-level token adoption scans, cached daily)
+- **`{project}/docs/playgrounds/`** — Interactive brand/design playgrounds in each project repo. Project-owned artifacts generated during brand-kit and design exploration sessions.
 - **`epics/`** — `backlog/` (scoped), `ready/` (prioritized), `active/` (in-flight), `done/` (completed)
 - **`memories/`** — Journal: `memories/{YYYY-MM-DD}/{semantic-name}.md`
 

@@ -34,11 +34,11 @@ Do NOT use for:
 
 ## Project Config
 
-| Project | Location | Feature Code | Brand Kit | Inspiration Study | Vision Board |
-|---------|----------|-------------|-----------|------------------|-------------|
-| WKS | `~/Development/whos-keeping-score` | `apps/Sources/Features/` | `docs/projects/wks-brand-kit.md` | `docs/research/wks-inspiration-study.md` | `docs/designs/wks-vision-board.md` |
-| HTW | `~/Development/hidetheword` | `apps/HideTheWord/Sources/` | `docs/projects/htw-brand-kit.md` | `docs/research/htw-inspiration-study.md` | `docs/designs/htw-vision-board.md` |
-| BeatSmart | `~/Development/BeatSmart` | TBD | `docs/projects/bs-brand-kit.md` | `docs/research/bs-inspiration-study.md` | `docs/designs/bs-vision-board.md` |
+| Project | Location | Feature Code | Brand Kit | Inspiration Study | Vision Board | Playgrounds |
+|---------|----------|-------------|-----------|------------------|-------------|-------------|
+| WKS | `~/Development/whos-keeping-score` | `apps/Sources/Features/` | `docs/projects/wks-brand-kit.md` | `docs/research/wks-inspiration-study.md` | `docs/designs/wks-vision-board.md` | `docs/playgrounds/` |
+| HTW | `~/Development/hidetheword` | `apps/HideTheWord/Sources/` | `docs/projects/htw-brand-kit.md` | `docs/research/htw-inspiration-study.md` | `docs/designs/htw-vision-board.md` | `docs/playgrounds/` |
+| BeatSmart | `~/Development/BeatSmart` | TBD | `docs/projects/bs-brand-kit.md` | `docs/research/bs-inspiration-study.md` | `docs/designs/bs-vision-board.md` | `docs/playgrounds/` |
 
 **Token patterns (for Phase 2 scanning):**
 
@@ -72,6 +72,8 @@ Check for these files in the **design-specialist** repo (`~/Development/design-s
 | **Inspiration Study** | `docs/research/{project}-inspiration-study.md` | The project studied real-world references — apps, physical media, competitor analysis |
 | **Vision Board** | `docs/designs/{project}-vision-board.md` | The inspirations were synthesized into a cohesive visual direction with mood, color, type, and component philosophy |
 | **Brand Kit** | `docs/projects/{project}-brand-kit.md` | The vision was codified into actionable design decisions — colors, typography, tone, component styling principles |
+
+**Playgrounds:** Interactive HTML explorers at `{project}/docs/playgrounds/` are **supporting artifacts** — their presence indicates deeper brand exploration was done, but they are not a gate requirement. The three required artifacts remain: inspiration study, vision board, brand kit.
 
 #### Brand Verdict Logic
 

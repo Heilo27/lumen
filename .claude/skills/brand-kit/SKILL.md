@@ -220,6 +220,27 @@ The brand sheet should show:
 - Secondary color ramp (if generated)
 - Primary appearance indicator
 
+### Step 8b: Generate Brand Exploration Playground
+
+Generate an interactive HTML playground that lets Joel explore the brand visually. Uses Claude Code playground plugin conventions:
+
+- Single self-contained HTML file, inline CSS/JS, no external dependencies
+- Controls panel (left): palette selector, light/dark toggle, hue/saturation adjusters, theme variant switcher
+- Live preview (right): mock UI surfaces (cards, buttons, text, headers) rendered with the selected palette
+- Prompt output (bottom): natural language description of the chosen direction, copy button
+
+**Playground features:**
+- Toggle between candidate palettes (if exploring multiple directions)
+- Switch light/dark mode on mock UI surfaces
+- Live WCAG contrast ratio display for text/surface pairs
+- Compare "current" vs "proposed" palettes side by side
+- Mock project-specific components (e.g., WKS: score card, player row, game summary, primary button)
+- Presets for each theme variant (e.g., mintMango, berryApricot, oceanCitrus, or new candidates)
+
+Save to the target project repo: `{project}/docs/playgrounds/{project}-brand-exploration.html`
+
+**Note:** The brand-sheet PNG (Step 8) remains as the final codified output. The playground is the exploration tool that *produces* the decisions the brand sheet documents.
+
 ### Step 9: Present to Joel
 
 Read the brand sheet PNG and present it. Include:
