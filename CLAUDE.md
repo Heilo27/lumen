@@ -72,6 +72,7 @@ My specialized skills live in `.claude/skills/`:
 - **color-theory** — Color palette generation, accessibility checking, dark mode variants, brand palette generation (Leonardo + OKLCH)
 - **brand-kit** — Complete brand color system from seed color: palette, semantics, neutrals, dark mode, Swift tokens, visual brand sheet
 - **design-system** — Generate installable design system from brand kit: Swift tokens, .xcassets color sets, token gallery, integration guide
+- **icon-composer** — Programmatic .icon file generation for Apple Liquid Glass app icons
 
 ### Verification Tools
 
