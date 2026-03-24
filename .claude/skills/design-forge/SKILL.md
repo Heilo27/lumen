@@ -1,6 +1,6 @@
 ---
 name: design-forge
-description: Closed-loop agentic design for JAMDOG SwiftUI projects. Takes a design brief,
+description: Closed-loop agentic design for HeiloProjects SwiftUI projects. Takes a design brief,
   generates SwiftUI grounded in the project's design system, builds to simulator, evaluates
   with hybrid checks (numeric + vision + compliance), and iterates up to 3 rounds. Supports
   variant mode (2-3 structural options for comparison). Produces verified, design-system-consistent
@@ -29,6 +29,55 @@ hooks:
             research is captured. See docs/playbooks/design-research.md for the
             protocol and HIG quick-reference index.
           once: true
+        - type: prompt
+          prompt: |
+            SLOP GATE: Before generating any screen, read docs/slop-profile.md.
+            Identify which entries apply to the screen type being designed.
+            If your first instinct for layout structure, visual treatment, or
+            component choice matches any entry in the profile, stop and choose
+            a different approach before writing any code. Do not proceed to
+            generation until you have checked your planned design against the
+            profile and confirmed it avoids the listed defaults.
+          once: true
+        - type: prompt
+          prompt: |
+            CONSISTENCY GATE: Before writing any SwiftUI, run this checklist in order.
+
+            STEP 1 — Find the project's component ledger.
+            Check docs/projects/ for a file named {project}-component-ledger.md.
+            If it exists, read it. If it does not exist, create one from the template
+            at docs/projects/component-ledger-template.md, then read it.
+
+            STEP 2 — Read the token source files.
+            Find the project's actual token source (SBColors.swift, WKSPalette.swift,
+            DesignTokens.swift, etc.) and note the exact token names for: primary color,
+            background, surface, text, spacing scale, radius scale, typography scale.
+            Do not rely on the ledger for token values — always read source.
+
+            STEP 3 — Map the screen to existing components.
+            For each UI element you plan to place on the screen, check whether the
+            component library already has it. Buttons, cards, list rows, badges,
+            empty states, inputs, dividers — if it exists, you MUST use it.
+
+            STEP 4 — Handle net-new components.
+            If a UI element you need does not exist in the library, DO NOT create a
+            one-off in the feature view. Instead:
+            a. Design the component to be reusable and token-based
+            b. Create it in the project's component library directory
+            c. Create its +Stories.swift file with Storyable conformance
+            d. Register it (for StoryBook: add to registerAllComponents() in ComponentKit.swift)
+            e. Update the component manifest (COMPONENTS.md or equivalent)
+            f. Add it to the project's component ledger (docs/projects/{project}-component-ledger.md)
+            THEN reference it from the feature view.
+
+            STEP 5 — Write a Consistency Plan before generating.
+            One paragraph stating:
+            - Which existing components you will use and where
+            - Which exact token names you will use for each visual decision
+            - Any net-new components being created (with planned file paths)
+
+            Do not write any feature SwiftUI until the Consistency Plan is complete.
+          once: true
 ---
 
 # Design Forge
@@ -38,7 +87,7 @@ Generate verified SwiftUI screens from structured design intent. Single design: 
 ## When to Activate
 
 Use this skill when:
-- Designing a new screen or view for a JAMDOG project
+- Designing a new screen or view for a HeiloProjects project
 - Prototyping a UI concept with real design system tokens
 - Generating a screen from a description ("build me a player stats dashboard")
 - Exploring layout options for a feature (use variant mode for 2-3 directions)

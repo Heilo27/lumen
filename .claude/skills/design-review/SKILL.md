@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Structured design review for JAMDOG iOS/macOS apps. Evaluates visual quality
+description: Structured design review for HeiloProjects iOS/macOS apps. Evaluates visual quality
   against a rubric covering layout, typography, color/dark mode, animation, content/copy,
   composition, platform conventions, accessibility, and view architecture. Uses Peekaboo
   for visual capture + AI analysis, AXe for structural inspection, and color-theory skill
@@ -26,7 +26,7 @@ hooks:
 
 # Design Review
 
-Structured, repeatable evaluation of visual quality for JAMDOG apps. Turns "does this look right?" into a scoreable rubric backed by real tools.
+Structured, repeatable evaluation of visual quality for HeiloProjects apps. Turns "does this look right?" into a scoreable rubric backed by real tools.
 
 ## When to Activate
 

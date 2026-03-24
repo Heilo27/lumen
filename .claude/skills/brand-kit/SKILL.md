@@ -13,7 +13,7 @@ Build a complete brand color system from seed color(s) and personality. Produces
 
 ## When to Activate
 
-- Starting a new JAMDOG app and need a full color system
+- Starting a new HeiloProjects app and need a full color system
 - Redesigning an existing app's color palette
 - Joel provides a seed color and says "build me a brand around this"
 - Evaluating brand color options for a project
@@ -28,7 +28,7 @@ Build a complete brand color system from seed color(s) and personality. Produces
 
 - **Seed color(s):** 1-3 hex values (primary required, secondary/accent optional)
 - **Personality adjectives:** 2-4 words describing the brand feel (e.g., "playful, warm, energetic")
-- **Target project prefix:** JAMDOG naming prefix (e.g., "BS" for BeatSmart, "HTW" for Hide the Word)
+- **Target project prefix:** HeiloProjects naming prefix (e.g., "BS" for BeatSmart, "HTW" for Hide the Word)
 - **Palette mode:** `mono`, `analogous`, or `complementary` (default: choose based on personality)
 - **Primary appearance:** `light` or `dark` (default: `light`) — determines semantic token mapping direction
 
@@ -152,7 +152,7 @@ Verify each mapping's contrast ratio using `brand-color-tool.ts`. If any fail, a
 
 ### Step 7: Generate Swift Token File
 
-Generate a Swift source file following JAMDOG naming conventions:
+Generate a Swift source file following HeiloProjects naming conventions:
 
 ```swift
 import SwiftUI
@@ -287,7 +287,7 @@ All artifacts saved to `/tmp/brand-kit/`:
 - [ ] Neutral ramp has visible but subtle brand tinting
 - [ ] Dark mode text shades pass WCAG AA on #1C1C1E
 - [ ] Brand sheet renders cleanly at 1200×1600
-- [ ] Swift tokens follow JAMDOG naming conventions
+- [ ] Swift tokens follow HeiloProjects naming conventions
 - [ ] The palette "feels" like the personality adjectives
 - [ ] Secondary ramp (if generated) has clean hue separation from primary
 - [ ] Semantic token mappings pass stated contrast thresholds

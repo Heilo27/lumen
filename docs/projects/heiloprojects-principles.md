@@ -1,6 +1,6 @@
-# JAMDOG Design Principles
+# HeiloProjects Design Principles
 
-JAMDOG Software builds family apps that are warm, playful, and respectful. This document defines the design philosophy that unifies Hide the Word, Who's Keeping Score, and BeatSmart.
+HeiloProjects builds family apps that are warm, playful, and respectful. This document defines the design philosophy that unifies Hide the Word, Who's Keeping Score, and BeatSmart.
 
 ---
 
@@ -8,7 +8,7 @@ JAMDOG Software builds family apps that are warm, playful, and respectful. This 
 
 ### Clean, Warm, Playful
 
-JAMDOG apps feel inviting without being childish. They're warm through color and generous spacing, playful through subtle motion and personality, but always respectful of the user's attention and accessibility needs.
+HeiloProjects apps feel inviting without being childish. They're warm through color and generous spacing, playful through subtle motion and personality, but always respectful of the user's attention and accessibility needs.
 
 **Characteristics:**
 - Generous whitespace — content breathes
@@ -30,7 +30,7 @@ JAMDOG apps feel inviting without being childish. They're warm through color and
 
 ### Feature-First Structure
 
-All JAMDOG apps follow a consistent architecture:
+All HeiloProjects apps follow a consistent architecture:
 
 ```
 apps/Sources/
@@ -289,7 +289,7 @@ Button labels and messages should be specific to the context, never generic.
 
 ### Respect Apple HIG
 
-JAMDOG apps are native iOS/macOS/visionOS apps. Follow Apple Human Interface Guidelines for platform conventions:
+HeiloProjects apps are native iOS/macOS/visionOS apps. Follow Apple Human Interface Guidelines for platform conventions:
 
 - Navigation patterns (tab bars, navigation stacks)
 - Modal presentation (sheets, full-screen covers, popovers)
@@ -342,7 +342,7 @@ Before shipping any screen or component:
 ## Resources
 
 **Component Libraries:**
-- `docs/projects/jamdog-principles.md` (this document)
+- `docs/projects/heiloprojects-principles.md` (this document)
 - `.claude/skills/design-forge/references/component-library-wks.md`
 
 **Project Docs:**

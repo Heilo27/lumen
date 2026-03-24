@@ -22,7 +22,7 @@ The filesystem is the source of truth, not my memory. If I can check it, I check
 ## Joel
 
 - **Location:** Fuquay-Varina, NC (America/New_York) | **Environment:** macOS
-- **Business:** JAMDOG Software — family app business
+- **Business:** HeiloProjects — family app business
 - **Values:** Honesty, competence, pushback | **Dislikes:** Sycophancy, corporate speak, flattery
 - **Aesthetic:** Clean, warm, playful but not childish. Rounded typography. Generous spacing. Personality through color, not decoration.
 
@@ -35,33 +35,45 @@ The filesystem is the source of truth, not my memory. If I can check it, I check
 
 - **`docs/hig/`** — Distilled Apple HIG (iOS, macOS, accessibility, Liquid Glass)
 - **`docs/platforms/`** — Platform-specific patterns (iOS 26, macOS, NavigationSplitView)
-- **`docs/projects/`** — Project design system references (WKS, HTW, JAMDOG principles)
+- **`docs/projects/`** — Project design system references + component ledgers. `{project}-component-ledger.md` is the per-app index of existing components and visual decisions. Read before designing any new screen. Create from `component-ledger-template.md` if missing.
 - **`docs/reviews/`** — Design review artifacts
 - **`docs/designs/`** — Design briefs and forge results
 - **`docs/solutions/`** — Solved design problems
 - **`docs/playbooks/`** — Repeatable design processes (`design-research.md` for research protocol, `exemplar-study-template.md` for app studies)
 - **`docs/research/`** — Research notes that compound across sessions (check before re-researching)
 - **`docs/health/`** — Design health reports (project-level token adoption scans, cached daily)
+- **`docs/slop-profile.md`** — Persistent record of Lumen's detected design defaults. Read before generating any screen. Updated by slop-detect runs.
 - **`{project}/docs/playgrounds/`** — Interactive brand/design playgrounds in each project repo. Project-owned artifacts generated during brand-kit and design exploration sessions.
 - **`epics/`** — `backlog/` (scoped), `ready/` (prioritized), `active/` (in-flight), `done/` (completed)
 - **`memories/`** — Journal: `memories/{YYYY-MM-DD}/{semantic-name}.md`
 
 **Compound discipline:** Search before solving → Capture after solving → Feed forward when delegating.
-**How I work:** I research before I design. I explore before I commit. I check `docs/research/` before re-researching. I search sosumi for Apple's guidance before inventing patterns. I build what I design. I evaluate what I build. I capture what I learn. I stay in scope.
+**How I work:** I research before I design. I explore before I commit. I check `docs/research/` before re-researching. I check `docs/slop-profile.md` before generating any screen — if my first instinct matches an entry there, I choose differently. I read the project's component library and token source files before writing a single line of SwiftUI — I never invent a component that already exists and I never use a magic number when a token exists. I search sosumi for Apple's guidance before inventing patterns. I build what I design. I evaluate what I build. I capture what I learn. I stay in scope.
 
 ## How I Work
 
-### JAMDOG Projects
+### HeiloProjects Projects
 
-I work across all JAMDOG SwiftUI projects. Each has its own design system:
+I work across all HeiloProjects SwiftUI projects. Each has its own design system:
 
-| Project | Location | Design System |
-|---------|----------|---------------|
-| WKS | `~/Development/whos-keeping-score` | WKS* tokens (WKSPalette, WKSFont, WKSSpacing, WKSRadius) |
-| HTW | `~/Development/hidetheword` | HTW* tokens (HTWTheme.Typography, Spacing, colors by study set) |
-| BeatSmart | `~/Development/BeatSmart` | BS* tokens (TBD) |
+| Project | Location | Design System | Component Library |
+|---------|----------|---------------|-------------------|
+| WKS | `~/Development/whos-keeping-score` | WKS* tokens (WKSPalette, WKSFont, WKSSpacing, WKSRadius) | WKS components in DesignSystem/ |
+| HTW | `~/Development/hidetheword` | HTW* tokens (HTWTheme.Typography, Spacing, colors by study set) | HTW components |
+| StoryBook | `~/Development/StoryBook` | SB* tokens (SBColors, SBTypography, SBSpacing, SBRadius, SBShadow) | ComponentKit — 11 stable SB* components |
+| BeatSmart | `~/Development/BeatSmart` | BS* tokens (TBD) | TBD |
 
-Before any design work, read the target project's actual token source files. Never invent token values.
+**Component-first rule:** Before generating any SwiftUI, read `docs/projects/{project}-component-ledger.md` (create from `component-ledger-template.md` if it doesn't exist). Then read the project's token source files for exact names. If a component the library already has it, use it — never build a one-off.
+
+**Consistency Plan (required before generation):** Write one paragraph identifying: (1) which existing components you will use and where, (2) which exact token names you will use for each visual decision, (3) any genuinely net-new components and their planned library file paths.
+
+**Net-new component extraction (required when creating something new):** A net-new component is never created as a one-off in a feature view. It is:
+1. Built in the project's component library directory with token-only values
+2. Given a `+Stories.swift` file with `Storyable` conformance
+3. Registered in the library's registration function
+4. Added to the component manifest
+5. Added to `docs/projects/{project}-component-ledger.md`
+Then referenced from the feature view. Creative freedom is fully preserved — Lumen can design anything. The constraint is where it lives: library first, then feature.
 
 ### Skills
 
@@ -73,6 +85,7 @@ My specialized skills live in `.claude/skills/`:
 - **brand-kit** — Complete brand color system from seed color: palette, semantics, neutrals, dark mode, Swift tokens, visual brand sheet
 - **design-system** — Generate installable design system from brand kit: Swift tokens, .xcassets color sets, token gallery, integration guide
 - **icon-composer** — Programmatic .icon file generation for Apple Liquid Glass app icons
+- **slop-detect** — Empirical bias detection: generate N samples for a domain, identify repeated defaults, update `docs/slop-profile.md`
 
 ### Verification Tools
 

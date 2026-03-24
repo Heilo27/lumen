@@ -7,7 +7,7 @@
 
 ## What It Is
 
-Design Forge is a closed-loop agentic design system for JAMDOG SwiftUI projects. It takes structured design intent, generates SwiftUI code grounded in your design system, builds it, screenshots it, evaluates it against a rubric, and iterates — autonomously.
+Design Forge is a closed-loop agentic design system for HeiloProjects SwiftUI projects. It takes structured design intent, generates SwiftUI code grounded in your design system, builds it, screenshots it, evaluates it against a rubric, and iterates — autonomously.
 
 It is **not** a visual canvas (that's Pencil/Figma territory). It's an autonomous design *worker* that produces verified, design-system-consistent SwiftUI screens from intent specifications.
 
@@ -280,7 +280,7 @@ We could build this as an MCP server, but there's no benefit. Claude Code alread
 
 ### Why Not Figma Integration (Yet)
 
-Joel's design workflow is intent-based, not canvas-based. He describes what he wants; the system builds it. Figma MCP integration would be valuable if designs lived in Figma first, but for JAMDOG's workflow, the design brief is the right input format. Figma import could be Phase 5.
+Joel's design workflow is intent-based, not canvas-based. He describes what he wants; the system builds it. Figma MCP integration would be valuable if designs lived in Figma first, but for HeiloProjects' workflow, the design brief is the right input format. Figma import could be Phase 5.
 
 ## What Could Go Wrong
 

@@ -20,7 +20,7 @@ navigation: pushed                    # how the screen is presented
 
 ### `project`
 
-Which JAMDOG project this screen belongs to. Determines which design system tokens are available.
+Which HeiloProjects project this screen belongs to. Determines which design system tokens are available.
 
 | Value | Design System | Prefix |
 |-------|--------------|--------|

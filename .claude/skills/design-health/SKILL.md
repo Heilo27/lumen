@@ -9,7 +9,7 @@ user-invocable: true
 
 # Design Health
 
-Check whether a JAMDOG project is ready for design work. Two phases: does the project know what it wants to be (brand identity), and is the project using its own system (token adoption)?
+Check whether a HeiloProjects project is ready for design work. Two phases: does the project know what it wants to be (brand identity), and is the project using its own system (token adoption)?
 
 **Three verdicts:**
 

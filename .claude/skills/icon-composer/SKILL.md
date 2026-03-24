@@ -12,7 +12,7 @@ Generate Apple Icon Composer `.icon` bundles programmatically. Produces SVG fore
 
 ## When to Activate
 
-- Building or replacing an app icon for a JAMDOG project
+- Building or replacing an app icon for a HeiloProjects project
 - Joel says "generate an icon" or "make me an app icon"
 - Testing icon concepts from a playground or design exploration
 - Deploying a chosen icon concept to a project
@@ -27,7 +27,7 @@ Generate Apple Icon Composer `.icon` bundles programmatically. Produces SVG fore
 ## Input
 
 - **Concept name:** One of the built-in concepts (run `icon-tool.ts list`) or a custom config
-- **Target project:** Which JAMDOG project receives the icon (e.g., WKS, HTW)
+- **Target project:** Which HeiloProjects project receives the icon (e.g., WKS, HTW)
 - **Overrides (optional):** `--scale`, `--translucency`, `--format png`
 
 ## Protocol

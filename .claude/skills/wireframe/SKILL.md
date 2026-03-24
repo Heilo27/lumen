@@ -1,6 +1,6 @@
 ---
 name: wireframe
-description: ASCII wireframe generation for JAMDOG apps. Produces structured text
+description: ASCII wireframe generation for HeiloProjects apps. Produces structured text
   wireframes with annotated layout, component mapping, and design token specs. Lower
   fidelity than Design Forge — used for early exploration, screen planning, and stakeholder
   alignment before committing to code.

@@ -140,7 +140,7 @@ Common design patterns mapped to sosumi queries and fetch paths. Check here befo
 2. {How Apple's own apps handle this pattern}
 3. {Specific guidance relevant to our use case}
 4. {Constraints or gotchas}
-5. {Recommended approach for JAMDOG}
+5. {Recommended approach for HeiloProjects}
 ```
 
 ### Deep Research Note (Extended)
@@ -174,7 +174,7 @@ Common design patterns mapped to sosumi queries and fetch paths. Check here befo
 
 {What's consistent across exemplars? What does Apple's own guidance align with?}
 
-## JAMDOG Recommendation
+## HeiloProjects Recommendation
 
 {Specific recommendation for our project, grounded in the research above.
 Reference which Apple patterns to follow and which to adapt.}

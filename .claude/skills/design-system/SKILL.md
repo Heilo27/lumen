@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Generate a complete, installable design system for a JAMDOG app from
+description: Generate a complete, installable design system for a HeiloProjects app from
   brand kit output. Produces Swift token files, Xcode .xcassets color sets, a token
   gallery PNG, and integration guide. Activates when a brand kit is ready and needs
   to be turned into production code.
@@ -9,32 +9,32 @@ user-invocable: false
 
 # Design System Creation
 
-Turn a brand kit's palette data into a production-ready, installable design system for a JAMDOG SwiftUI app. Produces Swift files, Xcode color assets, visual gallery, and integration docs.
+Turn a brand kit's palette data into a production-ready, installable design system for a HeiloProjects SwiftUI app. Produces Swift files, Xcode color assets, visual gallery, and integration docs.
 
 ## When to Activate
 
 - Brand kit (Phase 2) output is ready and approved by Joel
-- Starting a new JAMDOG app that needs its design system scaffolded
+- Starting a new HeiloProjects app that needs its design system scaffolded
 - Migrating an existing app from ad-hoc colors to a structured design system
 
 ## Prerequisites
 
 - Brand kit output files in `/tmp/brand-kit/` (primary.json, semantic.json, neutral.json, dark variants)
 - `render-engine.ts` (scripts/) must be available
-- Target project must exist and follow JAMDOG structure
+- Target project must exist and follow HeiloProjects structure
 
 ## Input
 
 - **Brand kit JSON files:** Output from the brand-kit skill
 - **Project name:** Human-readable (e.g., "BeatSmart")
-- **Prefix:** JAMDOG naming prefix (e.g., "BS", "HTW", "WKS")
+- **Prefix:** HeiloProjects naming prefix (e.g., "BS", "HTW", "WKS")
 - **Target directory:** Where to write the design system files (e.g., `~/Development/BeatSmart/apps/Sources/DesignSystem/`)
 
 ## Protocol
 
 ### Step 1: Generate Swift Token Files
 
-Create four token files following JAMDOG naming conventions:
+Create four token files following HeiloProjects naming conventions:
 
 #### {PREFIX}Palette.swift
 
@@ -228,7 +228,7 @@ All artifacts saved to the target directory and `/tmp/design-system/`:
 - [ ] All Swift files compile without errors
 - [ ] `.xcassets` structure is valid (Xcode recognizes the color sets)
 - [ ] Token gallery PNG renders all sections clearly
-- [ ] Follows JAMDOG naming conventions (`{PREFIX}*`)
+- [ ] Follows HeiloProjects naming conventions (`{PREFIX}*`)
 - [ ] Light/dark/increased-contrast all have values
 - [ ] Integration guide includes working code examples
 - [ ] README is accurate and complete

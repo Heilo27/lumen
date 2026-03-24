@@ -1,6 +1,6 @@
 ---
 name: ux-map
-description: Structured UX mapping for JAMDOG apps. Produces app maps, user journey
+description: Structured UX mapping for HeiloProjects apps. Produces app maps, user journey
   diagrams, screen inventories, and game state diagrams. Uses Mermaid for visual
   output. Activates when starting a new feature area, onboarding to a project's UX,
   or mapping user flows before design work.

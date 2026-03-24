@@ -1,6 +1,6 @@
 # Design Discipline
 
-> Structural quality constraints for JAMDOG app screens. Ensures every screen has a clear purpose, one primary action, appropriate modality, and visual restraint. Referenced by design-review, design-forge, and wireframe skills.
+> Structural quality constraints for HeiloProjects app screens. Ensures every screen has a clear purpose, one primary action, appropriate modality, and visual restraint. Referenced by design-review, design-forge, and wireframe skills.
 
 These rules catch the class of problems that visual rubrics miss — redundant actions, wrong modality, excessive decoration, unclear purpose. A screen can score perfectly on spacing and typography and still confuse users if it has three "Create" buttons.
 
