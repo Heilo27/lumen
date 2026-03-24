@@ -18,6 +18,13 @@ Discoveries made during real project work. Each agent run that produces a meanin
 
 ---
 
+### 2026-03-19 — IronholtChronicles — Art Generation Pass 1
+→ Promoted to lumen.yaml [2026-03-24]: Pencil preflight check, prompt-documentation pivot when Pencil unavailable — now in pencil_rules.preflight.
+
+**Kept (project-specific):**
+- CHARACTER-DESIGN-SPEC maps enemy_ids 1:1 to factions. Cinderborn "Emberling" = enemy_skirmisher (fast unit); "Slag" name superseded.
+- Prompt documentation file at `.claude/scratch/lumen-art-gen.md` is the reproducible spec for the full art generation pass.
+
 ### 2026-03-19 — Knowledge Upgrade — App Design Research + fal.ai Verification
 → Promoted to lumen.yaml [2026-03-19]: fal.ai pricing, image gen alternatives, UX psychology constants, onboarding stats, dark pattern legal liability, Nielsen heuristics. All now in profile domain rules, ux_psychology, and image_generation sections.
 
@@ -153,3 +160,35 @@ Discoveries made during real project work. Each agent run that produces a meanin
 → Promoted to lumen.yaml [2026-03-19]: AI Slop Test + 11 named anti-patterns, gray-on-color fix, 4pt grid, motion 100/300/500 rule, accent discipline, 8-state model, undo > confirmation — all now in anti_patterns and domain rules sections.
 
 ---
+
+### 2026-03-19 — IronholtChronicles — Visual Identity Spec
+→ Promoted to lumen.yaml [2026-03-24]: Metaphor-to-palette approach for game design systems; OKLCH >60-degree faction hue spacing for colorblind safety — now in game_ux_principles.game_design_system and specialized.oklch_details.
+
+---
+
+### 2026-03-19 — IronholtChronicles — Character Design Spec
+→ Promoted to lumen.yaml [2026-03-24]: Naming migration strategy and uneven distribution acceptance — now in game_ux_principles.art_production.naming_migration.
+
+**Kept (project-specific):**
+- Enemy roster: 14 IDs mapped to 3 factions (5/4/3 distribution). Thornwatch 3 enemies (including split mechanic) have outsized battlefield presence.
+- Spec: 6 troop types with tier progression, 3 heroes with 78-frame animation tables, 4 guild building types, sprite sheet standards.
+- Cinderborn Emberling (enemy_skirmisher) creates visual surprise via fast low-trajectory movement.
+
+### 2026-03-19 — IronholtChronicles — Level Design Spec
+**Kept (project-specific):**
+- SpriteKit y-up: y=0 bottom, y=430 top (scaleMode=resizeFill, no anchorPoint override). Path array order = movement direction — PathFollower follows waypoints in order regardless of coordinate direction.
+- Levels.json had paths high-y→low-y (incorrect); redesigned to low-y spawn→high-y castle (ascending left→right). All 10 levels now have 12-18 path points (was 4-6).
+- Technical, not design-domain — escalate SpriteKit path coordinate issues to Scotty/Geordi.
+
+### 2026-03-19 — IronholtChronicles — Art Checklist + Design Bible
+→ Promoted to lumen.yaml [2026-03-24]: P1/P2/P3 priority-tiered art production checklist pattern — now in game_ux_principles.art_production.priority_tiers.
+
+**Kept (project-specific):**
+- ART-CHECKLIST.md: 2,155 total assets, 380 P1-critical. Sprite folder has 41 legacy-named assets (enemy_grunt_idle_01.png → canonical enemy_shade_idle_01.png).
+- DESIGN-BIBLE.md: 10 sections including faction DNA checklists and golden rules — prevents style drift across multiple artists.
+- Project bottleneck: art pipeline volume (2,155 assets). Filter-by-priority checklist essential for parallel production.
+
+---
+
+### 2026-03-22 — ChoreTracker — App Icon Generation and Installation
+→ Promoted to lumen.yaml [2026-03-24]: PIL/Pillow as Pencil-down fallback for icon generation; xcodegen asset catalog wiring pattern; modern iOS universal icon format — now in image_generation.pencil_down_fallback and image_generation.xcodegen_asset_catalog.
